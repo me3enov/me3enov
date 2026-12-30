@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071b43" />
+  <meta name="description" content="Новогодняя Своя игра — праздничная домашняя викторина на троих" />
+  <title>Своя игра • Новогодний выпуск</title>
+  <style>
+:root{
+  --ink:#e7f2ff;--muted:#89a9d8;--deep:#030a1e;--midnight:#071535;--navy:#082c77;--royal:#0636ad;
+  --cyan:#2ee5f0;--cyan-soft:#32a9f6;--gold:#ffdf80;--gold-deep:#f1ac35;--lime:#96f06c;
+  --red:#ff6677;--glass:rgba(6,23,61,.84);--stroke:rgba(115,183,255,.32);
+  font-family: "Trebuchet MS", "Arial", sans-serif;color:var(--ink);color-scheme:dark;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030c22;overflow-x:hidden}body{font-family:"Trebuchet MS","Arial",sans-serif;line-height:1.35}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+.television{min-height:100vh;min-height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#164e95 0%,#08285f 34%,#06143a 70%,#030817 100%);isolation:isolate}
+.television:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 11.6%,rgba(106,202,255,.045) 11.8%,rgba(106,202,255,.045) 12%,transparent 12.2%);opacity:.72}
+.television:after{content:"";position:absolute;left:-20%;right:-20%;bottom:-27%;height:43%;border:5px solid rgba(47,250,248,.12);border-radius:50%;box-shadow:0 0 150px #08cbea2a,inset 0 0 70px #087cb955;pointer-events:none}
+.studio-glow{position:absolute;top:-30%;height:125%;width:18%;transform:rotate(13deg);filter:blur(19px);pointer-events:none;background:linear-gradient(180deg,transparent,#00d4df33 35%,#42dff83b 45%,transparent 80%);animation:glowSweep 19s ease-in-out infinite alternate}.studio-glow--left{left:10%}.studio-glow--right{right:7%;transform:rotate(-12deg);animation-delay:-10s}.screen-grain{position:fixed;inset:0;z-index:65;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 5px)}
+@keyframes glowSweep{to{transform:translateX(120px) rotate(5deg);opacity:.4}}
+/* Original studio-style title sequence */
+.intro{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 57%,#184ab0 0%,#092c71 34%,#041537 68%,#020712 100%)}
+.intro:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 6%,#6be8f315 6.1%,#6be8f32b 6.3%,transparent 6.5%,transparent 13%),radial-gradient(ellipse at 50% 95%,#33d5d836,transparent 56%);opacity:.9;animation:backPulse 7s ease-in-out infinite}
+.intro:after{content:"";position:absolute;inset:9% 0 auto;height:1px;background:linear-gradient(90deg,transparent,#a4fefe85,transparent);box-shadow:0 0 24px #33e2fa66;width:100%}.intro-beam{position:absolute;top:-40%;height:150%;width:30%;background:linear-gradient(90deg,transparent,#37e0ec18,transparent);transform-origin:top center;filter:blur(22px);pointer-events:none;animation:introSpot 8s ease-in-out infinite alternate}.beam-one{left:13%;transform:rotate(25deg)}.beam-two{right:17%;animation-delay:-3s;transform:rotate(-24deg)}.beam-three{left:42%;animation-delay:-5s;width:18%}.intro-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px;width:min(760px,96vw)}.intro-eyebrow{letter-spacing:.43em;font-size:clamp(9px,1vw,12px);color:#92d2e7;font-weight:800;margin:0 0 35px;animation:revealDown .8s both}
+.show-logo{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;filter:drop-shadow(0 16px 30px #010817)}.show-logo span{display:grid;place-items:center;aspect-ratio:1/1;font-family:Impact,"Arial Black",Arial,sans-serif;font-weight:900;color:#06112e;background:linear-gradient(155deg,#ffefb4 0%,#eac576 48%,#b88436 100%);border:1px solid #ffe6ab;box-shadow:inset 0 0 0 2px #40280939,0 6px 0 #634021;line-height:1;text-shadow:0 1px 0 #fff6}.show-logo span:nth-child(3n){background:linear-gradient(150deg,#fffafa,#e1f3ff 70%,#b2cced);box-shadow:0 6px 0 #627ba4}.show-logo--huge{width:clamp(240px,36vw,410px);transform:perspective(900px) rotateX(7deg);animation:logoIn 1.3s cubic-bezier(.15,1,.28,1) both}.show-logo--huge span{font-size:clamp(39px,5.6vw,72px);animation:tileSnap .6s backwards;animation-delay:calc(var(--n,0)*90ms)}
+.show-logo--huge span:nth-child(1){--n:1}.show-logo--huge span:nth-child(2){--n:2}.show-logo--huge span:nth-child(3){--n:3}.show-logo--huge span:nth-child(4){--n:4}.show-logo--huge span:nth-child(5){--n:5}.show-logo--huge span:nth-child(6){--n:6}.show-logo--huge span:nth-child(7){--n:7}.show-logo--huge span:nth-child(8){--n:8}
+.intro-separator{width:min(540px,76%);display:flex;align-items:center;gap:14px;color:#edcc72;font-size:20px;margin-top:27px}.intro-separator i{height:1px;background:linear-gradient(90deg,transparent,#eccc71 65%,transparent);flex:1}.intro h1{font-family:Impact,"Arial Narrow",Arial,sans-serif;font-size:clamp(30px,5vw,62px);letter-spacing:.17em;font-weight:900;line-height:1.07;margin:12px 0 12px;color:#f5fbff;text-shadow:0 5px 25px #003997,0 1px 2px #000}.intro h1 strong{color:var(--gold);font:inherit}.intro-tagline{font-size:clamp(12px,1.3vw,16px);color:#b4d7f0;letter-spacing:.07em;margin:8px 0 28px}.intro-players{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}.intro-players span{font-size:11px;letter-spacing:.12em;font-weight:900;border:1px solid #78bee96e;background:#133e77aa;padding:9px 13px;border-radius:4px;color:#d4eeff}.intro-bottom-glow{position:absolute;bottom:-24%;height:40%;width:140%;border:5px solid #20d3c677;border-radius:50%;box-shadow:0 -17px 58px #28cfe844}.intro-hint{margin:15px 0 0;color:#83a6bf;font-size:11px}
+.btn{border:0;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:.1em;min-height:45px;padding:12px 20px;transition:transform .19s,filter .19s,background .19s;white-space:normal}.btn:hover:not(:disabled){filter:brightness(1.13);transform:translateY(-2px)}.btn-primary{background:linear-gradient(165deg,#ffeeae,#e5af55 65%,#bb822b);color:#14264f;box-shadow:0 5px 0 #79541d,0 0 38px #f3bb4440}.btn-secondary{border:1px solid #7acff1;background:linear-gradient(150deg,#1d70bb,#104789);color:#fff}.btn-ghost{border:1px solid #6da0d3a8;background:#0b2854aa;color:#c3e1ff}.btn-danger{border:1px solid #ec7383;background:#661f39;color:#fff}.intro-start{min-width:220px}.intro-continue{margin-top:20px}
+@keyframes logoIn{0%{opacity:0;transform:perspective(700px) translateY(-45px) scale(1.4) rotateX(35deg);filter:blur(8px)}75%{transform:perspective(700px) scale(.98)}100%{opacity:1;transform:perspective(700px) rotateX(7deg)}}@keyframes tileSnap{0%{opacity:0;transform:scale(1.9) rotateY(90deg)}100%{opacity:1;transform:scale(1)}}@keyframes revealDown{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}@keyframes introSpot{to{transform:translateX(-90px) rotate(-13deg);opacity:.2}}@keyframes backPulse{50%{opacity:.65}}
+.intro.is-playing .intro-content{animation:introOut .85s 3.05s both}.intro.is-playing:before{animation:introZoom 4s both}.intro.is-playing .show-logo--huge{animation:logoStage 3s both}@keyframes introZoom{to{transform:scale(1.3);filter:brightness(2)}}@keyframes logoStage{40%{transform:scale(1.11)}80%{transform:scale(.94);filter:drop-shadow(0 0 55px #fcd580)}100%{transform:scale(2);opacity:0;filter:blur(25px)}}@keyframes introOut{to{opacity:0;transform:translateY(-12px)}}
+/* Game surface */
+.game-shell{position:relative;z-index:5;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:0;animation:gameShow .7s ease both}@keyframes gameShow{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+.topbar{min-height:91px;display:grid;grid-template-columns:170px 1fr auto;align-items:center;gap:18px;padding:14px clamp(15px,3vw,54px);border-bottom:1px solid #3c9fca48;background:linear-gradient(180deg,#07112ddd,#0b2551bb);box-shadow:0 5px 30px #0003}.brand-compact{display:flex;align-items:center;gap:12px}.brand-tiles{display:grid;grid-template-columns:repeat(4,16px);gap:2px}.brand-tiles span{font-weight:900;font-family:Impact,"Arial Black",sans-serif;background:var(--gold);color:#0a1e42;text-align:center;line-height:19px;font-size:14px;width:16px;height:19px}.brand-tiles span:nth-child(3n){background:#e5f2fb}.brand-caption{font-size:10px;font-weight:900;letter-spacing:.1em;color:#d5be81;max-width:67px;line-height:1.45}
+.round-nav{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.round-tab{background:transparent;color:#9ebbdc;border:1px solid transparent;border-radius:5px;letter-spacing:.08em;font-size:11px;font-weight:900;padding:12px 14px;min-height:41px;position:relative;transition:all .2s}.round-tab:hover{background:#1b407a;color:white}.round-tab.active{background:linear-gradient(120deg,#1c6098,#0e427e);color:#fff;border-color:#76d1f87d;box-shadow:inset 0 -3px 0 #b7e9f4,0 0 24px #49b3f41c}.round-tab--final{color:#ebc473}.round-tab--final.active{background:#63490f8a;border-color:#e8c76f}
+.top-actions{display:flex;align-items:center;gap:7px}.round-time{display:flex;flex-direction:column;align-items:end;line-height:1.15;padding-right:13px;border-right:1px solid #5b85bb50}.round-time-meta{font-size:9px;font-weight:900;letter-spacing:.16em;color:#87accd}.round-time-number{font-variant-numeric:tabular-nums;font-family:Impact,"Arial Narrow",Arial,sans-serif;font-size:28px;letter-spacing:.065em;color:#ffe6a5}.round-time-number.is-critical{color:#ff6274;animation:blink 1s linear infinite}
+.icon-btn{height:39px;min-width:38px;display:grid;place-items:center;color:#e5f2ff;background:linear-gradient(170deg,#1e4c87b5,#0b244aa8);border:1px solid #62afdd66;border-radius:6px;font-size:21px;transition:.16s}.icon-btn:hover{color:#ffe7aa;border-color:#ffe7aa}.icon-btn.muted{color:#ff879b}.subhead{margin:0 auto;width:min(1510px,96%);min-height:83px;display:flex;align-items:center;justify-content:space-between;gap:14px}.round-label{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(22px,2.4vw,36px);letter-spacing:.08em;text-shadow:0 2px 6px #000;color:#f1f8ff}.session-meta{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:900;letter-spacing:.1em;color:#8fb4d8}.tiny-star{color:#f9d479}.split-dot{color:#dbbd7b}
+.board-view{flex:1;display:flex;flex-direction:column;width:min(1510px,96%);margin:0 auto;min-height:0}.board-edge{padding:9px;background:linear-gradient(135deg,#d9e3ec,#638db5 12%,#204c83 25%,#4284b9 67%,#d1e6f4 100%);border-radius:4px;box-shadow:0 24px 80px #0006,0 0 0 2px #00102c,0 0 42px #34c7eb2b;position:relative;overflow:hidden}.board-edge:before{content:"";position:absolute;inset:0;border:1px solid #e6f5ff;pointer-events:none}.game-board{display:grid;grid-template-columns:minmax(210px,1.75fr) repeat(5,minmax(90px,1fr));grid-template-rows:repeat(6,minmax(70px,1fr));gap:3px;min-height:min(56vh,590px);background:#031747;padding:3px;border:2px solid #12294f}.board-cell{border:1px solid #2974bf88;background:radial-gradient(ellipse at 50% 16%,#1347af 0%,#073086 45%,#05216a 100%);box-shadow:inset 0 0 22px #0004,0 0 0 1px #032667;min-width:0;position:relative}.board-topic{display:flex;align-items:center;justify-content:flex-start;padding:12px 12px 12px clamp(10px,1.4vw,24px);font-size:clamp(13px,1.32vw,20px);line-height:1.13;font-family:"Arial Narrow",Impact,"Trebuchet MS",sans-serif;text-transform:uppercase;letter-spacing:.035em;font-weight:900;color:#edf5ff;text-shadow:0 1px 4px #010a23;background:linear-gradient(135deg,#092f72,#0b2663 85%);border-left:3px solid #66b9ff}.board-value{border-radius:0;color:#ffdd79;font-family:Impact,"Arial Narrow","Arial Black",sans-serif;font-weight:900;font-size:clamp(26px,3.8vw,57px);letter-spacing:.025em;display:flex;align-items:center;justify-content:center;transition:background .22s,transform .15s,filter .2s;line-height:1;text-shadow:0 3px 0 #5e3711,0 0 22px #fda7281c}.board-value:not(:disabled):hover{background:radial-gradient(circle at 50% 25%,#2667d1,#1153b3 70%,#062567);filter:brightness(1.22);z-index:1;box-shadow:0 0 0 2px #e6d18b,inset 0 0 28px #4384f177;transform:scale(1.019)}.board-value:active:not(:disabled){transform:scale(.98)}.board-value.played{color:transparent!important;opacity:.52;background:linear-gradient(140deg,#061943,#051a41);text-shadow:none;box-shadow:inset 0 0 17px #0008;cursor:default}.board-value.played:after{content:"";width:13%;height:3px;background:#1a477e;border-radius:8px}.board-value.special{position:relative}.board-value.special .tile-corner{position:absolute;right:5px;top:5px;font-size:9px;color:#83bbeb;opacity:0;transition:.2s}.board-value.special:hover .tile-corner{opacity:.8}.board-footer{display:flex;justify-content:space-between;gap:8px;margin:14px 2px 8px;color:#89adcb;font-size:11px;letter-spacing:.035em}.footer-dot{display:inline-block;width:7px;height:7px;border-radius:100%;background:#2bead0;margin-right:5px;box-shadow:0 0 12px #22ffcc}.board-footer kbd{font-family:inherit;color:#ffe5a7;background:#1d4976;border-radius:3px;padding:1px 4px;margin-left:4px}
+/* Player podiums */
+.podium-zone{width:min(1510px,96%);margin:auto auto 0;padding:16px 0 19px}.podium-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,1.35vw,22px)}.podium{position:relative;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#0f447b,#081937 64%,#030d25);box-shadow:0 16px 25px #0005,0 1px 0 #91c6e4 inset;border:1px solid #3b88a8;overflow:hidden;padding:7px 10px 9px;min-height:96px;transition:all .22s}.podium:before{content:"";position:absolute;left:-1px;right:-1px;top:0;height:6px;background:linear-gradient(90deg,#00deda,#adfc7b,#1ff5b5);box-shadow:0 0 16px #2affdf88}.podium.chosen{box-shadow:0 0 0 2px #e2ca65,0 0 25px #e2c76a3d,0 16px 25px #0005}.podium.buzzing{box-shadow:0 0 0 3px #ffd966,0 0 35px #ffc4377b;animation:buzzGlow .7s infinite alternate}@keyframes buzzGlow{to{box-shadow:0 0 0 3px #ffcd55,0 0 55px #ffc4379e}}.podium-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 1px 0}.podium-name{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(14px,1.7vw,23px);letter-spacing:.09em;color:#f4e3b2}.podium-key{font-family:monospace;font-size:10px;border:1px solid #4d92ad;color:#a6d9e6;border-radius:4px;padding:3px 6px;background:#082a54}.podium-score{font-family:Impact,"Arial Narrow",Arial,sans-serif;font-size:clamp(29px,3.7vw,54px);font-variant-numeric:tabular-nums;letter-spacing:.06em;text-shadow:0 2px 16px #fcdb6945;color:#ffe49d;margin:0 3px;line-height:1.23}.podium-score.negative{color:#ff8c94}.podium-controls{display:flex;gap:6px;position:absolute;top:13px;right:47px;opacity:0;transition:.17s}.podium:hover .podium-controls,.podium:focus-within .podium-controls{opacity:1}.podium-adjust{width:25px;height:24px;border:1px solid #6db7d566;background:#09335e;color:#b1e6fd;border-radius:4px;font-size:14px}.podium-adjust:hover{background:#235c95}.bottom-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.small-btn{padding:8px 11px;background:#072b58ad;color:#9cc8e7;border:1px solid #3279ab65;border-radius:5px;letter-spacing:.08em;font-size:10px;font-weight:900}.small-btn:hover{color:white;border-color:#b3dffd}.small-btn--accent{color:#f7d787;border-color:#c49c50ad}
+/* Active question modal */
+.modal-layer{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);background:#010818d9;backdrop-filter:blur(15px);animation:fadeIn .27s both}.modal-shell{display:flex;flex-direction:column;width:min(1130px,99vw);max-height:calc(100dvh - 26px);border-radius:12px;border:1px solid #81bfe4;box-shadow:0 0 0 8px #153975,0 0 0 10px #83d8f294,0 35px 100px #000b;overflow:hidden;background:#071e53;animation:modalRise .43s cubic-bezier(.15,1,.4,1) both}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;background:linear-gradient(160deg,#08326f,#071e50);padding:11px clamp(15px,2.4vw,31px);border-bottom:1px solid #337db8}.modal-head-title{font-size:13px;color:#eac67e;letter-spacing:.16em;font-weight:900;text-transform:uppercase}.modal-head-sub{font-size:10px;color:#9ec8e5;letter-spacing:.08em;margin-top:3px}.modal-close{color:#92cdea;background:none;border:1px solid #4686b4;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.06em}.modal-close:hover{color:white;background:#2c6398}.question-area{min-height:220px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5.6vh,60px) clamp(20px,5vw,80px);background:radial-gradient(ellipse at 50% 0%,#184eae 0%,#0a3690 45%,#08276e 100%)}.question-area:before,.question-area:after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#78b8df6f,transparent)}.question-area:before{top:14px}.question-area:after{bottom:14px}.question-text{font-size:clamp(22px,3.1vw,42px);line-height:1.32;font-weight:800;text-align:center;letter-spacing:.007em;max-width:950px;margin:auto;color:#f5f8ff;text-wrap:balance;text-shadow:0 4px 11px #020f2a}.answer-panel{margin:0;background:linear-gradient(125deg,#d5bc78,#f6df9e,#c39647);color:#1c2a43;position:relative;padding:19px 35px;text-align:center;box-shadow:inset 0 1px #fff9}.answer-panel .answer-heading{color:#725221;font-size:10px;letter-spacing:.24em;font-weight:900;margin-bottom:7px}.answer-panel .answer-text{font-size:clamp(21px,2.8vw,34px);line-height:1.25;font-weight:900;word-break:normal}.answer-panel.is-hidden{display:none}.question-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center;padding:12px 21px;background:linear-gradient(180deg,#082553,#041633);border-top:1px solid #205b9d}.question-timer{display:flex;align-items:center;gap:12px;min-width:0}.timer-ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative;flex-shrink:0;background:conic-gradient(#f6ce69 var(--angle,100%),#103e78 var(--angle,100%));box-shadow:0 0 12px #0008}.timer-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#08244c}.timer-ring span{position:relative;z-index:1;color:#ffe39c;font:28px Impact,sans-serif;font-variant-numeric:tabular-nums}.timer-ring.critical{background:conic-gradient(#ff6571 var(--angle,100%),#103e78 var(--angle,100%))}.timer-description{font-size:10px;letter-spacing:.08em;color:#9abbd8;font-weight:900}.timer-current-state{font-size:15px;font-weight:800;margin-top:3px;color:#e9f7ff}.question-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.question-actions .btn{min-height:42px;padding:10px 15px;font-size:11px}.responders{display:flex;gap:9px;padding:9px 18px 17px;background:#041633;justify-content:center;flex-wrap:wrap}.responder{border:1px solid #418bb5;background:linear-gradient(#164a82,#082c5a);color:#c7e9ff;border-radius:5px;min-width:110px;padding:9px 12px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.06em}.responder:hover:not(:disabled){border-color:#ffe09c;color:#ffe09c}.responder.locked{background:linear-gradient(#74541e,#4c360c);border-color:#f5d378;color:#fff1b1;box-shadow:0 0 18px #f1c24655}.responder.attempted{opacity:.42;text-decoration:line-through}.scoring-banner{padding:15px 18px;display:grid;gap:10px;text-align:center;background:#041733}.scoring-banner-title{font-size:11px;letter-spacing:.12em;color:#83bbe2;font-weight:900}.scoring-rows{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.score-action{border:1px solid #5393aa;background:#10396e;padding:10px 15px;color:#e2edfa;border-radius:6px;font-size:12px;font-weight:900;min-width:135px}.score-action:hover:not(:disabled){border-color:#f8d582}.score-action--good{border-color:#30d3a277;background:#075949cc}.score-action--bad{border-color:#f57b8488;background:#5b233bc9}.score-action .sub{display:block;color:#a5c3d9;font-size:10px;font-weight:600;margin-top:4px}.question-live-status{text-align:center;color:#b1d5e5;font-size:12px;padding:8px 12px 0}.question-live-status strong{color:#ffe198}.modal-presentation{padding:30px 34px 22px;text-align:center;background:radial-gradient(circle at 50% 5%,#1d68b7 0%,#0b3378 52%,#051b45 100%);flex:1;overflow:auto;min-height:340px}.special-pretitle{letter-spacing:.25em;font-weight:900;color:#a5dcf3;font-size:12px}.special-title{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(47px,7vw,84px);line-height:1.04;letter-spacing:.065em;color:#fbe2a0;text-shadow:0 5px 0 #92631c,0 0 40px #ffda844b;margin:7px auto 16px}.special-icon{height:116px;margin:15px auto 22px;filter:drop-shadow(0 0 25px #ffe0a25b)}.special-desc{font-size:15px;color:#d8eaff;line-height:1.5;max-width:680px;margin:0 auto 24px}.choice-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px auto 25px}.choice{border:1px solid #64b7e4;background:linear-gradient(#1b5794,#0a2b60);color:white;min-width:150px;padding:13px;border-radius:8px;box-shadow:0 8px 15px #0003;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center}.choice:hover:not(:disabled),.choice.active{border-color:#f1d27a;background:linear-gradient(#67542c,#25335d);box-shadow:0 0 24px #ffcd6049}.choice-name{font-size:14px;font-weight:900;letter-spacing:.09em}.choice-score{font-size:12px;color:#bad7eb}.choice.is-excluded{opacity:.38}.special-note{font-size:12px;color:#90b8d7;max-width:690px;margin:8px auto 16px}.auction-stake{display:flex;justify-content:center;gap:10px;align-items:center;margin:15px auto}.auction-stake input{width:135px;text-align:center;background:#051e47;border:1px solid #7fb9db;color:#ffe8a6;border-radius:5px;padding:12px;font:26px Impact,sans-serif;letter-spacing:.07em}.auction-stake .btn{min-width:49px}.special-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}.inline-error{color:#ff98a2;font-size:12px;font-weight:bold;min-height:20px}
+/* final */
+.final-view{width:min(1420px,96%);margin:0 auto;flex:1}.final-stage-header{text-align:center;margin:16px auto 22px}.final-stage-header .crown-line{color:#dfc378;letter-spacing:.22em;font-size:13px;font-weight:900}.final-stage-header .crown-line span{margin:0 20px}.final-stage-header p{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(35px,5vw,62px);color:#fff1bd;letter-spacing:.1em;margin:6px 0;text-transform:uppercase;text-shadow:0 4px 20px #000}.final-hint{text-align:center;color:#c7d9ed;font-size:15px;margin:5px auto 23px}.final-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:900px;margin:0 auto 20px}.final-topic{min-height:66px;background:linear-gradient(120deg,#1b4992,#0e2d71);border:1px solid #699ddd;color:#fff;text-align:left;border-radius:5px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(14px,1.45vw,18px);font-weight:900}.final-topic:hover{border-color:#e6c777}.final-topic.eliminated{opacity:.3;text-decoration:line-through;filter:grayscale(.8)}.final-topic.survivor{background:linear-gradient(130deg,#74602a,#3a3979);border-color:#ffe3a2;box-shadow:0 0 22px #e9c76648}.final-topic .state{color:#ffd881;font-size:11px;white-space:nowrap}.final-topic:nth-child(7){grid-column:1/-1}.final-continue{margin:15px auto;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.final-wager-list{max-width:900px;margin:12px auto;display:grid;gap:10px}.wager-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border:1px solid #547dbc;background:#0a2a63b8;border-radius:7px}.wager-info strong{display:block;color:#ffe2a1;font-family:Impact,sans-serif;font-size:23px;letter-spacing:.05em}.wager-info span{font-size:11px;color:#9dbfe0}.wager-input{border:1px solid #7fafdb;border-radius:5px;background:#021e4c;color:#ffecaa;padding:11px;width:140px;text-align:right;font-size:19px;font-weight:900}.final-q-card{max-width:1010px;margin:10px auto 23px;padding:22px;border:1px solid #88bbd8;border-radius:8px;background:linear-gradient(145deg,#124e9b,#092b71);box-shadow:0 25px 35px #0004}.final-q-topic{color:#ffde9a;font-size:12px;letter-spacing:.16em;font-weight:900;text-align:center}.final-q-text{font-size:clamp(23px,3vw,37px);font-weight:800;text-align:center;line-height:1.32;padding:20px 10px;text-wrap:balance}.final-answer{background:#efce86;color:#1a3155;padding:16px;border-radius:6px;text-align:center;font-size:clamp(22px,2.5vw,30px);font-weight:900;margin-top:12px}.final-judgment{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px auto;max-width:930px}.judge-card{padding:15px;background:#09285c;border:1px solid #5188b2;border-radius:8px;display:grid;gap:8px}.judge-name{font-weight:900;color:#f8dda0;letter-spacing:.07em}.judge-bet{font-size:11px;color:#9ec2df}.judge-buttons{display:flex;gap:5px}.judge-buttons button{flex:1;padding:9px 4px;border:1px solid #4e97b5;background:#0c4273;color:white;border-radius:4px;font-size:11px;font-weight:900}.judge-buttons button.good.active{background:#086a47;border-color:#40e9a1}.judge-buttons button.bad.active{background:#90344c;border-color:#ff9baa}.judge-buttons button[disabled]{opacity:.25}.result-wrap{text-align:center;padding:25px 15px 33px}.result-ribbon{color:#a7d6ef;letter-spacing:.3em;font-weight:900;font-size:13px}.result-name{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(48px,7vw,95px);color:#ffe49e;text-shadow:0 3px 30px #efbb5780;letter-spacing:.08em;margin:6px auto}.result-score{font-family:Impact,sans-serif;font-size:clamp(32px,5vw,63px);color:white}.result-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:25px auto}.result-player{min-width:180px;padding:15px;border:1px solid #7396b7;border-radius:6px;background:#0c2d61}.result-player strong{display:block;font-size:19px;color:#fbe2ac}.result-player span{display:block;font-family:Impact,sans-serif;font-size:37px}.confetti-field{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:80}.confetti-piece{position:absolute;width:7px;height:14px;top:-20px;opacity:.9;animation:confettiFall var(--duration) linear var(--delay) infinite;transform:rotate(var(--rot));background:var(--col)}@keyframes confettiFall{to{transform:translate3d(var(--x),110vh,0) rotate(960deg)}}
+/* pause and settings */
+.pause-layer{position:fixed;inset:0;z-index:110;display:grid;place-items:center;backdrop-filter:blur(16px);background:#010a20dc;padding:20px}.pause-card{text-align:center;max-width:450px;background:linear-gradient(165deg,#133f7b,#071b4d);padding:30px 40px 42px;border:2px solid #a7d8ed;border-radius:12px;box-shadow:0 0 100px #18c0e34d}.pause-symbol{font-family:Impact,sans-serif;color:#f8dd98;font-size:70px;letter-spacing:-.13em}.pause-card h2{font-family:Impact,sans-serif;font-size:50px;letter-spacing:.17em;margin:0;color:#ffe5a6}.pause-card p{color:#c0dded;line-height:1.6;margin:11px 0 26px}.toast{position:fixed;z-index:200;bottom:22px;left:50%;transform:translateX(-50%) translateY(28px);background:linear-gradient(130deg,#223d6f,#0c2252);color:white;border:1px solid #b6d3e2;border-radius:7px;padding:12px 20px;opacity:0;pointer-events:none;box-shadow:0 10px 30px #0008;font-size:13px;font-weight:bold;max-width:min(500px,90%);text-align:center;transition:opacity .25s,transform .25s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.settings-form{display:grid;gap:17px;max-width:520px;margin:0 auto;text-align:left}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.settings-row label{color:#d5ecf9;font-size:14px;font-weight:bold}.settings-row input[type=number]{background:#061a3a;border:1px solid #64b3cf;border-radius:5px;color:white;width:94px;padding:9px;text-align:right}.settings-row input[type=range]{width:160px;accent-color:#e4bf71}.settings-notes{font-size:12px;color:#a8c9dc;line-height:1.65;text-align:left;margin:12px 0}.help-list{line-height:1.65;text-align:left;max-width:680px;margin:18px auto;color:#e1effb;font-size:14px}.help-list p{margin:7px 0 15px}.help-list strong{color:#f5d887}.help-list kbd{background:#08274e;padding:2px 6px;border:1px solid #6e9ed0;border-radius:3px}
+@keyframes blink{50%{opacity:.42}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes modalRise{from{opacity:.3;transform:translateY(25px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (max-width:1180px){.topbar{grid-template-columns:118px 1fr auto;gap:8px;padding:10px 16px}.brand-caption{display:none}.round-tab{padding:9px 8px;font-size:10px}.round-time-meta{font-size:8px}.icon-btn{min-width:33px;height:36px;font-size:18px}.game-board{grid-template-columns:minmax(175px,1.7fr) repeat(5,minmax(80px,1fr))}.board-topic{font-size:14px}}
+@media (max-width:800px){.topbar{grid-template-columns:1fr auto;min-height:94px}.brand-compact{grid-column:1}.round-nav{grid-row:2;grid-column:1/-1;order:3;justify-content:center}.top-actions{grid-column:2;grid-row:1}.round-time-meta{display:none}.round-time-number{font-size:20px}.round-time{padding-right:7px}.brand-tiles{grid-template-columns:repeat(4,13px)}.brand-tiles span{height:17px;width:13px;font-size:12px}.subhead{min-height:64px}.round-label{font-size:22px}.session-meta{font-size:9px}.board-edge{padding:5px;overflow-x:auto}.game-board{grid-template-columns:minmax(165px,1.65fr) repeat(5,minmax(75px,1fr));min-width:570px;min-height:430px;grid-template-rows:repeat(6,minmax(67px,1fr))}.board-value{font-size:34px}.board-topic{font-size:14px}.board-footer{flex-wrap:wrap;font-size:10px}.podium-zone{padding:10px 0 12px}.podium{min-height:84px}.podium-controls{opacity:1;top:10px;right:7px}.podium-key{display:none}.podium-score{font-size:32px}.podium-name{font-size:15px}.modal-shell{max-height:calc(100dvh - 12px)}.question-area{padding:34px 24px}.question-bottom{grid-template-columns:1fr}.question-timer{justify-content:center}.question-actions{justify-content:center}.responders{padding-bottom:10px}.modal-presentation{min-height:290px}.final-view{min-height:350px}.final-topic{padding:12px;font-size:14px}}
+@media (max-width:500px){.intro-eyebrow{letter-spacing:.16em}.intro-tagline{max-width:290px}.intro-players{gap:4px}.intro-players span{font-size:9px;padding:7px}.topbar{padding:10px}.round-time-number{font-size:18px}.icon-btn{min-width:29px;height:32px}.round-tab{padding:8px 7px;font-size:9px;min-height:32px}.subhead{gap:6px}.round-label{font-size:18px}.session-meta{display:none}.game-board{min-width:560px}.board-footer span:nth-child(2){display:none}.podium-rail{gap:5px}.podium{padding:6px}.podium-name{font-size:11px}.podium-score{font-size:25px}.podium-controls{display:none}.bottom-controls .small-btn{font-size:8px;padding:7px}.modal-head{min-height:52px;padding:8px 13px}.modal-head-title{font-size:10px}.modal-head-sub{font-size:9px}.modal-close{font-size:9px;padding:6px}.question-area{min-height:200px;padding:30px 13px}.question-text{font-size:clamp(20px,5.2vw,30px)}.modal-presentation{padding:24px 16px;min-height:250px}.special-title{font-size:48px}.choice{min-width:100px;padding:9px}.choice-name{font-size:11px}.responder{font-size:10px;min-width:87px;padding:9px 6px}.final-topics{grid-template-columns:1fr}.final-topic:nth-child(7){grid-column:auto}.final-judgment{grid-template-columns:1fr}.wager-row{padding:10px}.wager-input{width:100px}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.post-reveal-player{min-width:145px;border:1px solid #396e9c;background:#0a2b57;padding:8px 10px;border-radius:6px}.post-reveal-name{color:#ffe5a0;font-size:12px;letter-spacing:.1em;font-weight:900;margin-bottom:7px}.post-reveal-actions{display:flex;gap:6px}.post-reveal-actions .score-action{min-width:65px;flex:1;padding:9px 5px;font-size:12px}.modal-shell{overflow:auto;scrollbar-color:#3777af #071938;scrollbar-width:thin}
+</style>
+</head>
+<body>
+  <div class="television" id="app">
+    <div class="studio-glow studio-glow--left" aria-hidden="true"></div>
+    <div class="studio-glow studio-glow--right" aria-hidden="true"></div>
+    <div class="screen-grain" aria-hidden="true"></div>
+
+    <section class="intro" id="intro" aria-label="Заставка новогоднего выпуска">
+      <div class="intro-beam beam-one" aria-hidden="true"></div>
+      <div class="intro-beam beam-two" aria-hidden="true"></div>
+      <div class="intro-beam beam-three" aria-hidden="true"></div>
+      <div class="intro-content">
+        <p class="intro-eyebrow">ТЕЛЕВИЗИОННЫЙ ИНТЕЛЛЕКТУАЛЬНЫЙ ПОЕДИНОК</p>
+        <div class="show-logo show-logo--huge" aria-label="Своя игра">
+          <span>С</span><span>В</span><span>О</span><span>Я</span>
+          <span>И</span><span>Г</span><span>Р</span><span>А</span>
+        </div>
+        <div class="intro-separator" aria-hidden="true"><i></i><b>✦</b><i></i></div>
+        <h1>НОВОГОДНИЙ <strong>ВЫПУСК</strong></h1>
+        <p class="intro-tagline">Три игрока. Девяносто вопросов. Только один победитель.</p>
+        <div class="intro-players"><span>ЕКАТЕРИНА</span><span>ТАТЬЯНА</span><span>АНДРЕЙ</span></div>
+        <button class="btn btn-primary intro-start" id="btn-start" type="button">НАЧАТЬ ИГРУ <span aria-hidden="true">⟶</span></button>
+        <button class="btn btn-ghost intro-continue" id="btn-continue" type="button" hidden>ПРОДОЛЖИТЬ СОХРАНЁННУЮ ИГРУ</button>
+        <p class="intro-hint">Звуковое сопровождение включается по нажатию кнопки</p>
+      </div>
+      <div class="intro-bottom-glow" aria-hidden="true"></div>
+    </section>
+
+    <main class="game-shell" id="game-shell" hidden>
+      <header class="topbar">
+        <div class="brand-compact" id="brand-compact" aria-label="Своя игра, новогодний выпуск">
+          <div class="brand-tiles"><span>С</span><span>В</span><span>О</span><span>Я</span><span>И</span><span>Г</span><span>Р</span><span>А</span></div>
+          <div class="brand-caption">НОВОГОДНИЙ ВЫПУСК</div>
+        </div>
+        <nav class="round-nav" aria-label="Раунды" id="round-nav">
+          <button type="button" data-nav="0" class="round-tab">I РАУНД</button>
+          <button type="button" data-nav="1" class="round-tab">II РАУНД</button>
+          <button type="button" data-nav="2" class="round-tab">III РАУНД</button>
+          <button type="button" data-nav="3" class="round-tab round-tab--final">ФИНАЛ</button>
+        </nav>
+        <div class="top-actions">
+          <div class="round-time" title="Время текущего раунда">
+            <div class="round-time-meta">ВРЕМЯ РАУНДА</div>
+            <div id="round-timer" class="round-time-number" aria-live="off">12:00</div>
+          </div>
+          <button id="btn-pause" type="button" class="icon-btn" title="Пауза (P)" aria-label="Пауза"><span id="pause-icon">Ⅱ</span></button>
+          <button id="btn-mute" type="button" class="icon-btn" title="Звук (M)" aria-label="Выключить звук">♪</button>
+          <button id="btn-fullscreen" type="button" class="icon-btn" title="Во весь экран (F)" aria-label="Во весь экран">⛶</button>
+          <button id="btn-settings" type="button" class="icon-btn" title="Настройки" aria-label="Настройки">⚙</button>
+        </div>
+      </header>
+
+      <div class="subhead">
+        <div class="round-label" id="round-label">РАУНД I · С НАСТУПАЮЩИМ!</div>
+        <div class="session-meta"><span class="tiny-star">✦</span> <span id="progress-label">0 / 30 ВОПРОСОВ</span> <span class="split-dot">•</span> <span id="active-turn">ВЫБИРАЕТ ТАТЬЯНА</span></div>
+      </div>
+
+      <section id="board-view" class="board-view" aria-label="Игровое табло">
+        <div class="board-edge">
+          <div id="game-board" class="game-board"></div>
+        </div>
+        <div class="board-footer">
+          <span><i class="footer-dot"></i> Выберите стоимость вопроса</span>
+          <span><kbd>1</kbd> Екатерина <kbd>2</kbd> Татьяна <kbd>3</kbd> Андрей — кнопки ответа</span>
+        </div>
+      </section>
+
+      <section id="final-view" class="final-view" hidden>
+        <div class="final-stage-header">
+          <div class="crown-line">✦ <span>ФИНАЛЬНЫЙ РАУНД</span> ✦</div>
+          <p>Последний тост</p>
+        </div>
+        <div id="final-main"></div>
+      </section>
+
+      <section class="podium-zone" aria-label="Счёт игроков">
+        <div class="podium-rail" id="podiums"></div>
+        <div class="bottom-controls">
+          <button id="btn-undo" type="button" class="small-btn" title="Отменить последнее начисление">↶ ОТМЕНИТЬ ОЧКИ</button>
+          <button id="btn-next-round" type="button" class="small-btn small-btn--accent">СЛЕДУЮЩИЙ РАУНД →</button>
+          <button id="btn-help" type="button" class="small-btn">? ПРАВИЛА</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal-layer" class="modal-layer" hidden></div>
+    <div id="pause-layer" class="pause-layer" hidden>
+      <div class="pause-card">
+        <div class="pause-symbol">Ⅱ</div>
+        <h2>ПАУЗА</h2>
+        <p>Все таймеры остановлены. Игра продолжится с этого момента.</p>
+        <button class="btn btn-primary" id="btn-resume" type="button">ПРОДОЛЖИТЬ ИГРУ</button>
+      </div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script>const QUESTIONS = {"questions":[{"id":"01-1","round":0,"theme":0,"themeName":"Ёлки-палки!","points":100,"q":"До изобретения электрических гирлянд на праздничных деревьях горел настоящий огонь. Что прикрепляли к еловым веткам?","a":"Свечи.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.history.com/articles/history-of-christmas-trees","explanation":""},{"id":"01-2","round":0,"theme":0,"themeName":"Ёлки-палки!","points":200,"q":"В немецких землях XVI века рождественские деревья украшали съедобными плодами — задолго до появления стеклянных шаров. Какими именно?","a":"Яблоками.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.mkb.ch/dam/jcr%3A8b38fa83-1c07-4eaa-bfc4-396d3673048a/Exhibition%20texts.pdf","explanation":""},{"id":"01-3","round":0,"theme":0,"themeName":"Ёлки-палки!","points":300,"q":"В США в конце 1950-х годов вошли в моду серебристые искусственные ёлки. Обычные электрогирлянды на них не рекомендовали вешать: дерево проводило ток. Из какого металла делали эти ёлки?","a":"Из алюминия.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.thehenryford.org/collections/explore/articles/detail/articles/2015/12/22/the-aluminum-christmas-tree-obsolete-or-timeless","explanation":""},{"id":"01-4","round":0,"theme":0,"themeName":"Ёлки-палки!","points":400,"q":"В шведском городе Евле каждое Рождество устанавливают огромную соломенную фигуру. Какое животное она изображает?","a":"Козла (йольского козла).","type":"cat","specialTitle":"КОТ: Необычные подарки","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"01-5","round":0,"theme":0,"themeName":"Ёлки-палки!","points":500,"q":"С 1947 года на лондонской Трафальгарской площади устанавливают рождественскую ёлку, присланную в благодарность за помощь во Второй мировой войне. Какая страна делает Лондону этот подарок?","a":"Норвегия.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.london.gov.uk/who-we-are/city-halls-buildings-and-squares/trafalgar-square/christmas","explanation":""},{"id":"02-1","round":0,"theme":1,"themeName":"Не переключайтесь!","points":100,"q":"В «Иронии судьбы» (1975) друзья Жени Лукашина соблюдают новогоднюю традицию, которая и приводит к невероятной путанице. Куда они ходят 31 декабря?","a":"В баню.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.kinopoisk.ru/film/77331/","explanation":""},{"id":"02-2","round":0,"theme":1,"themeName":"Не переключайтесь!","points":200,"q":"В фильме «Гринч — похититель Рождества» (2000) злодей запрягает своего пса Макса в сани. За какое животное он его выдаёт?","a":"За северного оленя.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"02-3","round":0,"theme":1,"themeName":"Не переключайтесь!","points":300,"q":"В комедии «Один дома» (1990) Кевин пугает доставщика пиццы репликами из чёрно-белого гангстерского фильма, специально снятого для этой комедии. Как называется этот вымышленный фильм?","a":"«Ангелы с грязными душами» (Angels with Filthy Souls).","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.tvinsider.com/1343509/angels-with-filthy-souls-home-alone-real-movie/","explanation":""},{"id":"02-4","round":0,"theme":1,"themeName":"Не переключайтесь!","points":400,"q":"Директор Дома культуры Огурцов из «Карнавальной ночи» (1956) готов превратить новогодний вечер в собрание с лекциями. Какой знаменитый советский актёр сыграл этого начальника?","a":"Игорь Ильинский.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.mosfilm.ru/cinema/films/karnavalnaya-noch/","explanation":""},{"id":"02-5","round":0,"theme":1,"themeName":"Не переключайтесь!","points":500,"q":"В фильме «Эта замечательная жизнь» (1946) ангел Кларенс решает спасти отчаявшегося Джорджа Бейли необычным способом. Какой мир он показывает Джорджу?","a":"Мир, в котором Джордж Бейли никогда не родился.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://catalog.afi.com/Film/27682-ITS-AWONDERFULLIFE","explanation":""},{"id":"03-1","round":0,"theme":2,"themeName":"Кот наплакал","points":100,"q":"В «Зиме в Простоквашино» кот Матроскин возмущён: Шарик потратил деньги на обувь, совершенно неподходящую для сугробов. На какую?","a":"На кеды.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"03-2","round":0,"theme":2,"themeName":"Кот наплакал","points":200,"q":"В рождественской серии 1941 года этого мультсериала кот сперва гоняет мышонка по дому, а затем спасает его от мороза. Назовите кота.","a":"Том (из «Тома и Джерри»).","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"03-3","round":0,"theme":2,"themeName":"Кот наплакал","points":300,"q":"В «Хрониках Нарнии» (книга 1950 года) Белая Колдунья устроила вечную зиму без Рождества. Кто противостоит ей на стороне детей? Назовите представителя семейства кошачьих.","a":"Лев Аслан.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"03-4","round":0,"theme":2,"themeName":"Кот наплакал","points":400,"q":"Исландский Йольский кот, согласно легенде, охотится на людей, оставшихся к Рождеству без нового подарка. Какого именно?","a":"Без новой одежды.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.icelandreview.com/ask-ir/what-is-christmas-in-iceland-like/","explanation":""},{"id":"03-5","round":0,"theme":2,"themeName":"Кот наплакал","points":500,"q":"В книгах о Гарри Поттере во время рождественских каникул Хогвартс почти пустеет. Но завхоз Аргус Филч не один: за учениками следит и его кошка. Назовите её кличку.","a":"Миссис Норрис.","type":"auction","specialTitle":"АУКЦИОН: Литературный скандал","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"04-1","round":0,"theme":3,"themeName":"Ну, за здоровье!","points":100,"q":"Красное вино подогрели с корицей, гвоздикой и апельсином. Назовите горячий напиток, знакомый по зимним ярмаркам.","a":"Глинтвейн.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"04-2","round":0,"theme":3,"themeName":"Ну, за здоровье!","points":200,"q":"В популярном коктейле для праздничного завтрака «Мимоза» игристое вино смешивают со свежевыжатым соком. Какого фрукта?","a":"Апельсина.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"04-3","round":0,"theme":3,"themeName":"Ну, за здоровье!","points":300,"q":"Французский коктейль «Кир рояль» состоит из чёрносмородинового ликёра crème de cassis и одного игристого напитка. Какого?","a":"Шампанского.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"04-4","round":0,"theme":3,"themeName":"Ну, за здоровье!","points":400,"q":"Чтобы пробка шампанского не вылетела раньше времени, поверх неё закрепляют проволочную уздечку. Назовите её профессиональным термином.","a":"Мюзле.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"04-5","round":0,"theme":3,"themeName":"Ну, за здоровье!","points":500,"q":"Немецкий зимний пунш «огненные щипцы» готовят зрелищно: над горячим вином поджигают пропитанную крепким напитком сахарную голову. Каким именно напитком?","a":"Ромом.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://germanfoods.org/fire-tongs-punch/","explanation":""},{"id":"05-1","round":0,"theme":4,"themeName":"Где-то я это видел…","points":100,"q":"На новогодних открытках с Москвой часто изображают разноцветные купола собора на Красной площади. Как называют этот храм в народе?","a":"Собор Василия Блаженного.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"05-2","round":0,"theme":4,"themeName":"Где-то я это видел…","points":200,"q":"На полотне Виктора Васнецова 1899 года в заснеженном лесу стоит девушка в светлой шубке. Назовите эту сказочную героиню.","a":"Снегурочка.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"05-3","round":0,"theme":4,"themeName":"Где-то я это видел…","points":300,"q":"В Новосибирском Академгородке стоит памятник лабораторной мыши. Мышь вооружилась спицами, но вяжет вовсе не шарф. Что именно появляется из-под её спиц?","a":"Двойная спираль ДНК.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"05-4","round":0,"theme":4,"themeName":"Где-то я это видел…","points":400,"q":"На афише рождественской комедии «Один дома» (1990) Кевин хватается за щёки и кричит. Какую знаменитую картину норвежского художника Эдварда Мунка напоминает эта поза?","a":"«Крик».","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://chicagosymphony.org/inside-the-music/article/25933/five-fun-facts-about-home-alone-a-holiday-fav","explanation":""},{"id":"05-5","round":0,"theme":4,"themeName":"Где-то я это видел…","points":500,"q":"На рождественских фотографиях нью-йоркского Рокфеллер-центра у катка можно увидеть позолоченную скульптуру героя мифов, подарившего людям огонь. Назовите героя.","a":"Прометей.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.rockefellercenter.com/plan-your-day/history-and-art/","explanation":""},{"id":"06-1","round":0,"theme":5,"themeName":"Лицом в оливье","points":100,"q":"Эту рыбу к Новому году принято «одевать в шубу» — укрывать слоями картофеля, моркови и свёклы. Назовите рыбу.","a":"Сельдь (селёдка).","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"06-2","round":0,"theme":5,"themeName":"Лицом в оливье","points":200,"q":"В Великобритании к рождественскому ужину традиционно запекают крупную птицу, которая особенно потеснила гуся в XIX–XX веках. Какую?","a":"Индейку.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"06-3","round":0,"theme":5,"themeName":"Лицом в оливье","points":300,"q":"Французский рождественский торт bûche de Noël кондитеры покрывают шоколадной «корой», а на срезе рисуют «годовые кольца». Что изображает этот десерт?","a":"Полено.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"06-4","round":0,"theme":5,"themeName":"Лицом в оливье","points":400,"q":"В датский рождественский рисовый десерт рисаламанде прячут один орех. Тому, кто найдёт его, достаётся подарок. Какой орех ищут за столом?","a":"Миндаль.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"06-5","round":0,"theme":5,"themeName":"Лицом в оливье","points":500,"q":"В XIX веке повар Люсьен Оливье прославился салатом, который сохранил его фамилию. Как назывался московский ресторан, где он работал?","a":"«Эрмитаж».","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"07-1","round":1,"theme":0,"themeName":"У них так принято","points":200,"q":"Под двенадцать ударов полуночных часов жители Испании стараются успеть съесть двенадцать штук этого фрукта. Назовите его.","a":"Виноград.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.spain.info/en/discover-spain/new-years-eve-spain/","explanation":""},{"id":"07-2","round":1,"theme":0,"themeName":"У них так принято","points":400,"q":"В Финляндии в канун Рождества семейный праздничный распорядок нередко включает не только ужин, но и посещение особого жаркого помещения. Назовите его.","a":"Сауна.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.visitfinland.com/en/articles/experience-a-true-northern-christmas/","explanation":""},{"id":"07-3","round":1,"theme":0,"themeName":"У них так принято","points":600,"q":"Японская рождественская реклама с 1970-х помогла сделать праздничным блюдом жареную курицу определённой сети ресторанов. Назовите сеть.","a":"KFC.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.japan.travel/en/uk/inspiration/christmas-in-japan-5-fun-facts/","explanation":""},{"id":"07-4","round":1,"theme":0,"themeName":"У них так принято","points":800,"q":"В Исландии в канун Рождества принято дарить именно ЭТО, а затем читать подаренное вечером. Назовите подарок.","a":"Книги.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"07-5","round":1,"theme":0,"themeName":"У них так принято","points":1000,"q":"На мексиканских рождественских праздниках Las Posadas участники с завязанными глазами разбивают подвешенную яркую фигуру со сладостями внутри. Назовите эту фигуру.","a":"Пиньята.","type":"cat","specialTitle":"КОТ: Семейство троллей","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"08-1","round":1,"theme":1,"themeName":"Доктор, я буду жить?","points":200,"q":"После долгого пребывания на морозе температура тела человека опасно падает. Как врачи называют такое состояние?","a":"Переохлаждение (гипотермия).","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"08-2","round":1,"theme":1,"themeName":"Доктор, я буду жить?","points":400,"q":"На горнолыжном склоне можно получить солнечный ожог, даже если на улице мороз. Какие лучи поражают кожу?","a":"Ультрафиолетовые.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"08-3","round":1,"theme":1,"themeName":"Доктор, я буду жить?","points":600,"q":"Зимой в северных широтах короткий световой день, а тело почти полностью закрыто одеждой. Синтез какого витамина в коже зависит от солнечного ультрафиолета?","a":"Витамина D.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/","explanation":""},{"id":"08-4","round":1,"theme":1,"themeName":"Доктор, я буду жить?","points":800,"q":"Первые рождественские благотворительные наклейки в Дании помогали собирать деньги на борьбу с инфекцией, поражающей главным образом лёгкие. Назовите болезнь.","a":"Туберкулёз.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://news.usps.com/2026/12/07/this-was-an-idea-that-stuck/","explanation":""},{"id":"08-5","round":1,"theme":1,"themeName":"Доктор, я буду жить?","points":1000,"q":"В 1952 году врачи описали особую форму гемофилии и дали ей название «болезнь Кристмаса». К Рождеству название отношения не имело. Объясните, откуда оно взялось.","a":"От фамилии пациента Стивена Кристмаса, одного из первых описанных больных.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://pubmed.ncbi.nlm.nih.gov/12997790/","explanation":""},{"id":"09-1","round":1,"theme":2,"themeName":"Гулять так гулять!","points":200,"q":"С 1907 года в новогоднюю ночь на Таймс-сквер в Нью-Йорке к полуночи спускают с крыши здания огромный сияющий предмет. Назовите его.","a":"Шар.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.history.com/articles/new-years-history-festive-facts","explanation":""},{"id":"09-2","round":1,"theme":2,"themeName":"Гулять так гулять!","points":400,"q":"На венских новогодних балах звучат вальсы автора «На прекрасном голубом Дунае». Назовите этого австрийского композитора.","a":"Иоганн Штраус — сын.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"09-3","round":1,"theme":2,"themeName":"Гулять так гулять!","points":600,"q":"Зимние балы в Вене нередко устраивают во дворце Хофбург — бывшей резиденции династии, веками правившей Австрией. Назовите династию.","a":"Габсбурги.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"09-4","round":1,"theme":2,"themeName":"Гулять так гулять!","points":800,"q":"В 2010 году в роскошном отеле Emirates Palace установили рождественскую ёлку, украшенную драгоценностями. В столице какого эмирата находится этот отель?","a":"Абу-Даби.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"09-5","round":1,"theme":2,"themeName":"Гулять так гулять!","points":1000,"q":"В 1950 году в Сиэтле установили рождественскую ёлку высотой почти 65 метров. Чтобы доставить гиганта в город, его сперва «раздели», а уже на месте снова «одели». Что перед перевозкой сняли с дерева и затем прикрепили обратно?","a":"Ветви (ветки).","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.guinnessworldrecords.com/world-records/77271-tallest-christmas-tree","explanation":""},{"id":"10-1","round":1,"theme":3,"themeName":"Корпоратив удался","points":200,"q":"На офисных предновогодних вечеринках сотрудники по жребию обмениваются подарками, стараясь не выдавать отправителя. Как называют такую игру?","a":"«Тайный Санта».","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"10-2","round":1,"theme":3,"themeName":"Корпоратив удался","points":400,"q":"С 1931 года этот бренд заказывал художнику Хэддону Сандблому рождественские изображения весёлого Санты с бутылкой напитка. Назовите бренд.","a":"Coca-Cola.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.coca-colacompany.com/about-us/history/haddon-sundblom-and-the-coca-cola-santas","explanation":""},{"id":"10-3","round":1,"theme":3,"themeName":"Корпоратив удался","points":600,"q":"Первые праздничные стаканчики Starbucks появились в 1997 году и не были красными. Какой цвет стал фирменным для рождественских стаканчиков компании спустя два года?","a":"Красного.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://about.starbucks.com/history/holiday-cups/","explanation":""},{"id":"10-4","round":1,"theme":3,"themeName":"Корпоратив удался","points":800,"q":"3 декабря 1992 года британский программист Нил Папуорт отправил с компьютера первое SMS. Получатель, сотрудник Vodafone Ричард Джарвис, был на рождественском корпоративе и прочитал сообщение на мобильном телефоне. Какие два английских слова были в этом SMS?","a":"Merry Christmas.","type":"auction","specialTitle":"АУКЦИОН: Большая корпорация","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.vodafone.com/news/newsroom/technology/25-anniversary-text-message","explanation":""},{"id":"10-5","round":1,"theme":3,"themeName":"Корпоратив удался","points":1000,"q":"В знаменитом рождественском ролике Coca-Cola колонна ярко освещённых грузовиков едет под песню с английским припевом Holidays Are Coming. Как звучит этот припев в знакомой российским зрителям версии?","a":"«Праздник к нам приходит».","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.coca-cola.com/ch/de/about-us/weihnachten-songs","explanation":""},{"id":"11-1","round":1,"theme":4,"themeName":"Оно само сломалось!","points":200,"q":"При встрече 2019 года на Сиднейском мосту по ошибке высветилось поздравление с наступлением предыдущего года. Какой год был написан?","a":"2018.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.abc.net.au/news/2019-01-01/sydney-new-year-even-2018-typo-projected-onto-harbour-bridge/10676974","explanation":""},{"id":"11-2","round":1,"theme":4,"themeName":"Оно само сломалось!","points":400,"q":"В первые дни 2011 года некоторые владельцы iPhone проспали из-за программной ошибки. Какая функция телефона не сработала?","a":"Будильник.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.macworld.com/article/209802/ios_alarm.html","explanation":""},{"id":"11-3","round":1,"theme":4,"themeName":"Оно само сломалось!","points":600,"q":"В 1947 году инженеры обнаружили в реле компьютера Harvard Mark II настоящее насекомое и приклеили находку в журнал рядом с записью о «баге». Какое это было насекомое?","a":"Моль.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"11-4","round":1,"theme":4,"themeName":"Оно само сломалось!","points":800,"q":"На Рождество 2014 года перестали работать PlayStation Network и онлайновый игровой сервис Microsoft. Как назывался этот сервис Microsoft?","a":"Xbox Live.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"11-5","round":1,"theme":4,"themeName":"Оно само сломалось!","points":1000,"q":"На старой ёлочной гирлянде стоило перегореть одной лампочке, как гасли все остальные. Назовите тип электрического соединения ламп, при котором это происходит.","a":"Последовательное соединение.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"12-1","round":1,"theme":5,"themeName":"Кто придумал понедельник?!","points":200,"q":"Древнеримский бог Янус смотрел одновременно назад и вперёд. Какой месяц получил от него своё название?","a":"Январь.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.history.com/articles/new-years-history-festive-facts","explanation":""},{"id":"12-2","round":1,"theme":5,"themeName":"Кто придумал понедельник?!","points":400,"q":"Декабрь происходит от латинского слова «десятый». С какого месяца начинался древнеримский год в календаре, где декабрь был десятым?","a":"С марта.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"12-3","round":1,"theme":5,"themeName":"Кто придумал понедельник?!","points":600,"q":"В 1918 году в Советской России после 31 января сразу наступило какое число февраля?","a":"14 февраля.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"12-4","round":1,"theme":5,"themeName":"Кто придумал понедельник?!","points":800,"q":"По григорианскому календарю годы, оканчивающиеся на два нуля, обычно не високосные. Но в 2000-м было 29 февраля. На какое число должен делиться год столетия, чтобы стать исключением?","a":"На 400.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"12-5","round":1,"theme":5,"themeName":"Кто придумал понедельник?!","points":1000,"q":"В декабре 2011 года жители Самоа легли спать в четверг, 29 декабря, а проснулись уже в субботу, 31-го: целую пятницу официально отменили, чтобы жить по одному календарю с Австралией и Новой Зеландией. Через какую условную линию на карте «перешла» страна?","a":"Линию перемены дат.","type":"cat","specialTitle":"КОТ: Календарная путаница","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"13-1","round":2,"theme":0,"themeName":"Пьяные деньги","points":300,"q":"На бутылке праздничного игристого вина есть налоговая марка, подтверждающая уплату специального косвенного налога. Назовите налог.","a":"Акциз.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"13-2","round":2,"theme":0,"themeName":"Пьяные деньги","points":600,"q":"В США в 1920-х действовал сухой закон, однако определённое количество спиртного можно было легально получить по рецепту врача. Где его отпускали?","a":"В аптеках.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"13-3","round":2,"theme":0,"themeName":"Пьяные деньги","points":900,"q":"Во времена сухого закона в США контрабандисты наживали состояния на спиртном, в том числе для рождественских застолий. Как называли таких дельцов?","a":"Бутлегеры.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"13-4","round":2,"theme":0,"themeName":"Пьяные деньги","points":1200,"q":"В июле 2010 года дайверы обнаружили у Аландских островов затонувшую шхуну XIX века. В её трюме нашлись 168 бутылок шампанского, пролежавшего под водой около 170 лет. В каком море, между Швецией и Финляндией, сделали находку?","a":"В Балтийском море.","type":"auction","specialTitle":"АУКЦИОН: Сухой закон","reserve":null,"review":"SOURCE_CHECKED","source":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4434772/","explanation":""},{"id":"13-5","round":2,"theme":0,"themeName":"Пьяные деньги","points":1500,"q":"На Всемирной выставке в Париже в 1900 году Гран-при получило крымское игристое вино князя Льва Голицына. Как называлось его имение, имя которого звучит как обещание новой эпохи?","a":"«Новый Свет».","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.tzar.ru/node/547","explanation":""},{"id":"14-1","round":2,"theme":1,"themeName":"Ваше Величество, вы в своём уме?","points":300,"q":"Этот русский царь велел встречать 1700 год 1 января и украшать дома хвойными ветвями. Назовите царя.","a":"Пётр I (Пётр Алексеевич).","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"14-2","round":2,"theme":1,"themeName":"Ваше Величество, вы в своём уме?","points":600,"q":"В декабре 1957 года британская королева впервые обратилась к подданным на Рождество по телевидению. Назовите королеву.","a":"Елизавета II.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.royal.uk/the-christmas-broadcast?page=1","explanation":""},{"id":"14-3","round":2,"theme":1,"themeName":"Ваше Величество, вы в своём уме?","points":900,"q":"На Рождество 1066 года в Вестминстерском аббатстве короновали нормандского герцога, прозванного Завоевателем. Назовите его имя.","a":"Вильгельм.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.westminster-abbey.org/abbey-commemorations/royals/william-i-the-conqueror","explanation":""},{"id":"14-4","round":2,"theme":1,"themeName":"Ваше Величество, вы в своём уме?","points":1200,"q":"31 декабря 2023 года королева Дании Маргрете II произнесла традиционное новогоднее обращение и неожиданно объявила о решении, вступившем в силу 14 января 2024 года. О каком решении?","a":"Об отречении от престола в пользу сына.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.kongehuset.dk/en/news/succession-of-the-throne","explanation":""},{"id":"14-5","round":2,"theme":1,"themeName":"Ваше Величество, вы в своём уме?","points":1500,"q":"Первое рождественское радиообращение Георга V в 1932 году написал будущий нобелевский лауреат, автор «Книги джунглей». Назовите писателя.","a":"Редьярд Киплинг.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.royal.uk/the-christmas-broadcast?page=1","explanation":""},{"id":"15-1","round":2,"theme":2,"themeName":"Не верь глазам своим","points":300,"q":"В «Волшебнике страны Оз» (1939) Дороти попадает под снег посреди цветущего макового поля. Для съёмок снежинки сделали из измельчённого минерала, который используют при изготовлении штукатурки. Из какого?","a":"Из гипса.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.history.com/articles/wizard-of-oz-movie-surprising-facts","explanation":""},{"id":"15-2","round":2,"theme":2,"themeName":"Не верь глазам своим","points":600,"q":"Зимой над северным горизонтом порой колышутся зелёные и розовые «занавеси». Они возникают, когда частицы из космоса возбуждают газы земной атмосферы. Назовите это свечение.","a":"Северное (полярное) сияние.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"15-3","round":2,"theme":2,"themeName":"Не верь глазам своим","points":900,"q":"Около 1900 года венский мастер Эрвин Перци пытался улучшить освещение операционных: он добавил в стеклянный шар с водой мелкие крупинки. В итоге получился не медицинский прибор, а популярный зимний сувенир. Какой?","a":"Снежный шар (стеклянный шар с искусственным снегом).","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.austria.info/en-us/inspiration/snowglobes/","explanation":""},{"id":"15-4","round":2,"theme":2,"themeName":"Не верь глазам своим","points":1200,"q":"В морозную ночь вокруг Луны иногда появляется ровное светящееся кольцо. Назовите это оптическое явление.","a":"Гало.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"15-5","round":2,"theme":2,"themeName":"Не верь глазам своим","points":1500,"q":"В горах иногда можно увидеть розовый, словно арбузный снег. Ни краска, ни закат здесь ни при чём: под снегом и на его поверхности живут микроскопические организмы. Какие именно?","a":"Снежные водоросли.","type":"cat","specialTitle":"КОТ: Оптический обман","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.smithsonianmag.com/smart-news/why-some-western-snow-is-turning-pink-180981395/","explanation":""},{"id":"16-1","round":2,"theme":3,"themeName":"Писатель жжёт","points":300,"q":"В гоголевской «Ночи перед Рождеством» чёрт в начале повести крадёт с неба предмет, без которого становится темно. Что именно?","a":"Месяц (Луну).","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"16-2","round":2,"theme":3,"themeName":"Писатель жжёт","points":600,"q":"В рождественском рассказе Антона Чехова «Ванька» мальчик пишет деду письмо, но вместо названия деревни, улицы и номера дома указывает на конверте адрес, ставший крылатым выражением. Воспроизведите его.","a":"«На деревню дедушке».","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_CHECKED","source":"https://www.anton-chehov.info/vanka.html","explanation":""},{"id":"16-3","round":2,"theme":3,"themeName":"Писатель жжёт","points":900,"q":"У Мышиного короля из сказки Эрнста Теодора Амадея Гофмана «Щелкунчик и Мышиный король» необычная внешность. Сколько голов у этого чудовища?","a":"Семь.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"16-4","round":2,"theme":3,"themeName":"Писатель жжёт","points":1200,"q":"Каю из «Снежной королевы» Андерсена попадают в глаз и сердце крошечные осколки, после чего он перестаёт видеть в людях хорошее. Осколки какого волшебного предмета?","a":"Зеркала (волшебного зеркала).","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"16-5","round":2,"theme":3,"themeName":"Писатель жжёт","points":1500,"q":"В рождественском рассказе О. Генри «Дары волхвов» Делла продаёт волосы, чтобы купить цепочку для подарка Джиму. А с какой семейной вещью расстаётся Джим, покупая подарок Делле?","a":"С карманными часами.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"17-1","round":2,"theme":4,"themeName":"Мороз по коже","points":300,"q":"За Северным полярным кругом бывает время, когда Солнце не поднимается над горизонтом целые сутки и дольше. Назовите это явление.","a":"Полярная ночь.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"17-2","round":2,"theme":4,"themeName":"Мороз по коже","points":600,"q":"На Северном полюсе можно встретить белых медведей, но не встретить в дикой природе птиц, которыми прославилась Антарктида. Каких?","a":"Пингвинов.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"17-3","round":2,"theme":4,"themeName":"Мороз по коже","points":900,"q":"14 декабря 1911 года норвежец Руаль Амундсен первым в истории достиг географического Южного полюса. В отличие от соперников, он сделал ставку прежде всего на упряжки. Из каких животных?","a":"Из ездовых собак.","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"17-4","round":2,"theme":4,"themeName":"Мороз по коже","points":1200,"q":"В 1897 году швед Саломон Андре задумал достигнуть Северного полюса на воздушном транспортном средстве, почти не поддающемся управлению. На каком?","a":"На воздушном шаре.","type":"auction","specialTitle":"АУКЦИОН: Полярная экспедиция","reserve":null,"review":"EDITORIAL_CHECK_REQUIRED","source":"","explanation":""},{"id":"17-5","round":2,"theme":4,"themeName":"Мороз по коже","points":1500,"q":"21 июля 1983 года в Антарктиде измерили −89,2 °C — рекордно низкую температуру воздуха при прямом наземном измерении. Назовите советскую станцию, где это произошло.","a":"«Восток».","type":"normal","specialTitle":"","reserve":null,"review":"EDITORIAL_REVISED","source":"","explanation":""},{"id":"18-1","round":2,"theme":5,"themeName":"Да ладно, серьёзно?!","points":300,"q":"В 2008 году в штате Мэн слепили рекордную снежную фигуру высотой более 37 метров. Её назвали Олимпией. Кем была эта фигура — в отличие от привычного снеговика?","a":"Снежной бабой.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.guinnessworldrecords.com/world-records/tallest-snowman","explanation":""},{"id":"18-2","round":2,"theme":5,"themeName":"Да ладно, серьёзно?!","points":600,"q":"В 2015 году свыше четырёх тысяч жителей страны, подарившей миру Тадж-Махал, выстроились в живую рождественскую ёлку. Назовите страну.","a":"Индия.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.guinnessworldrecords.com/world-records/largest-human-christmas-tree","explanation":""},{"id":"18-3","round":2,"theme":5,"themeName":"Да ладно, серьёзно?!","points":900,"q":"В 1962 году на первой рождественской почтовой марке США изобразили две свечи и праздничное украшение, которое обычно вешают на входную дверь. Что это?","a":"Рождественский венок.","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://about.usps.com/who/profile/history/christmas-holiday-stamps.htm","explanation":""},{"id":"18-4","round":2,"theme":5,"themeName":"Да ладно, серьёзно?!","points":1200,"q":"В 1968 году экипаж Apollo 8 провёл рождественский телеэфир с орбиты Луны. Из какой книги астронавты читали первые строки?","a":"Из Библии (книги Бытия).","type":"normal","specialTitle":"","reserve":null,"review":"SOURCE_LINKED","source":"https://www.nasa.gov/missions/apollo/apollo-8-christmas-at-the-moon/","explanation":""},{"id":"18-5","round":2,"theme":5,"themeName":"Да ладно, серьёзно?!","points":1500,"q":"В Англии в 2025 году попала в Книгу рекордов живая рождественская ёлка высотой почти 45 метров. Она относится к породе гигантских деревьев из Калифорнии, способных жить тысячелетиями. Назовите породу.","a":"Гигантская секвойя (секвойядендрон).","type":"cat","specialTitle":"КОТ: Животные-чудеса","reserve":null,"review":"SOURCE_LINKED","source":"https://www.guinnessworldrecords.com/world-records/624040-tallest-bedded-christmas-tree","explanation":""}],"final":[["Дела давно минувших дней","В декабре 1914 года солдаты враждующих армий на некоторых участках фронта вышли из окопов, обменялись поздравлениями и на время перестали стрелять. Во время какой войны произошло это рождественское перемирие?","Первой мировой войны."],["Семейные ценности","В 1843 году в Британии напечатали одну из первых коммерческих рождественских открыток. На ней за праздничным столом сидела целая семья. Какой напиток в бокалах детей вызвал недовольство современников?","Вино."],["Праздник к нам приходит","В декабре 1965 года экипаж американского корабля Gemini 6 впервые сыграл рождественскую мелодию в космосе, удивив диспетчеров NASA. На каком маленьком музыкальном инструменте играл астронавт Уолтер Ширра?","На губной гармошке."],["Скандал в благородном семействе","В мультфильме «Холодное сердце» (2013) молодой принц обещает Анне любовь, но рассчитывает завладеть престолом Эренделла. Как зовут этого принца?","Ханс."],["Красота — страшная сила","В сочельник 1818 года в австрийской деревне впервые исполнили песню «Тихая ночь». Музыку написали для двух голосов и сопровождения инструментом, который можно легко взять с собой. Каким?","Гитарой."],["Великие заблуждения","В английских поздравлениях Рождество иногда сокращают до «Xmas». Вопреки распространённому заблуждению, буква X не вычёркивает название праздника: это первая буква слова «Христос» в одном древнем языке. В каком?","В греческом."],["Счастливый случай","В 1955 году мальчик из США по ошибке позвонил по «телефону Санты» в военный командный центр. Как называется организация, которая сегодня каждый год продолжает традицию «слежения за Сантой»?","NORAD (Командование воздушно-космической обороны Северной Америки)."]],"notes":"Точечная правка редакции 12: 2 переформулировки и новая расстановка цен только в рубриках 15 и 16. В рубрике 16 пользователь дважды указал 600; для соблюдения сетки 300/600/900/1200/1500 вопрос про Мышиного короля поставлен на 900. Все остальные вопросы и финал сохранены дословно.","finalSources":["","","https://www.nasa.gov/missions/gemini/dual-gemini-flights-achieved-crucial-spaceflight-milestones/","","https://www.stille-nacht-museum.at/en/silent-nightholy-night/","https://www.smithsonianmag.com/history/a-brief-history-of-the-letter-x-from-algebra-to-x-mas-to-elon-musk-180982647/","https://www.norad.mil/NORAD-Tracks-Santa/"],"version":"13.0"};</script>
+<script>
+(() => {
+  'use strict';
+  const PLAYERS = ['Екатерина','Татьяна','Андрей'];
+  const ROUNDS = ['С НАСТУПАЮЩИМ!','ПРАЗДНИК ВЫХОДИТ ИЗ-ПОД КОНТРОЛЯ','ПОСЛЕ ТРЕТЬЕГО БОКАЛА'];
+  const STORE_KEY = 'svoya-new-year-v13-three-players-2026-v1';
+  const ROUND_DEFAULT=12*60, QUESTION_DEFAULT=25;
+  const $ = (id) => document.getElementById(id);
+  const el = (s, root=document) => root.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=(n)=> Math.floor(Math.max(0,n)/60).toString().padStart(2,'0')+':'+Math.floor(Math.max(0,n)%60).toString().padStart(2,'0');
+  const cleanPoints=(v)=>Number.isFinite(Number(v)) ? Math.trunc(Number(v)) : 0;
+  const formatScore=(v)=>Number(v).toLocaleString('ru-RU');
+  const qs = QUESTIONS.questions;
+  const lookup = new Map(qs.map(x => [x.id,x]));
+  const stop = (e) => {if(e)e.stopPropagation()};
+  const $modal = $('modal-layer');
+  const $intro = $('intro');
+  const $game = $('game-shell');
+  let tickAt = performance.now(), saveAccumulator=0, toastTask=null, audioCtx=null, audioEnabled=true, rafReady=false;
+
+  function makeFresh(){return {
+    version:'13.0-site-1', scores:[0,0,0], used:[], round:0,
+    roundRemaining:[ROUND_DEFAULT,ROUND_DEFAULT,ROUND_DEFAULT], roundRunning:false,
+    question:null, pickedBy:1, paused:false, sound:true, volume:.50,
+    roundDefault:ROUND_DEFAULT, qDefault:QUESTION_DEFAULT,
+    history:[],
+    final:{phase:'select',eliminated:[],topic:null,bets:[0,0,0],verdicts:[null,null,null],remaining:60,running:false,started:false,winner:[]}
+  }}
+  let state=makeFresh();
+  let stored=readSave();
+  if(stored) $('btn-continue').hidden=false;
+  function readSave(){try{
+    const parsed=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
+    if(!parsed || parsed.version!=='13.0-site-1' || !Array.isArray(parsed.scores) || parsed.scores.length!==3)return null;
+    parsed.question = parsed.question || null;
+    parsed.history = Array.isArray(parsed.history) ? parsed.history.slice(-25):[];
+    parsed.used = Array.isArray(parsed.used) ? parsed.used : [];
+    parsed.roundRunning=false;
+    parsed.paused=false;
+    if(parsed.question) parsed.question.running=false;
+    if(parsed.final) parsed.final.running=false;
+    return parsed;
+  }catch{return null}}
+  function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch{}}
+  function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTask);toastTask=setTimeout(()=>t.classList.remove('show'),3100)}
+  function ensureAudio(){if(!audioEnabled || !state.sound)return null;try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return null;
+    if(!audioCtx)audioCtx=new Ctx();
+    if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    return audioCtx;
+  }catch{return null}}
+  function tone(f,d=.12,offset=0,gain=.08,type='sine',endFreq){
+    const ctx=ensureAudio();if(!ctx)return;
+    const start=ctx.currentTime+offset;
+    const osc=ctx.createOscillator(), vol=ctx.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(f,start);
+    if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(50,endFreq),start+d);
+    vol.gain.setValueAtTime(.0001,start);vol.gain.exponentialRampToValueAtTime(Math.max(.0002,gain*state.volume),start+.012);
+    vol.gain.exponentialRampToValueAtTime(.0001,start+d);
+    osc.connect(vol);vol.connect(ctx.destination);osc.start(start);osc.stop(start+d+.03)
+  }
+  function noise(duration=.09,offset=0,volume=.07){
+    const ctx=ensureAudio();if(!ctx)return;
+    const count=Math.floor(ctx.sampleRate*duration);
+    const buffer=ctx.createBuffer(1,count,ctx.sampleRate), data=buffer.getChannelData(0);
+    for(let i=0;i<count;i++)data[i]=(Math.random()*2-1)*(1-i/count);
+    const source=ctx.createBufferSource(), gain=ctx.createGain(),filter=ctx.createBiquadFilter();filter.type='highpass';filter.frequency.value=500;
+    source.buffer=buffer;gain.gain.value=volume*state.volume;source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+    source.start(ctx.currentTime+offset);
+  }
+  function sound(name){if(!state.sound)return;
+    switch(name){
+      case 'intro':{
+        [196,294,392].forEach((f,i)=>tone(f,.5,i*.11,.19,'sawtooth'));
+        [392,494,587,784,987,1175].forEach((f,i)=>tone(f,.22,.85+i*.22,.12,'triangle'));
+        [392,494,587].forEach((f,i)=>tone(f,.50,2.52,.11,'sawtooth'));
+        [784,988,1175].forEach(f=>tone(f,1.15,3.05,.07,'sine'));
+        noise(.22,.15,.06);noise(.22,2.52,.11);break;
+      }
+      case 'select':tone(420,.09,0,.09,'triangle');tone(625,.15,.08,.08,'sine');break;
+      case 'reveal':tone(385,.13,0,.08,'triangle');tone(540,.17,.1,.08,'triangle');tone(790,.34,.22,.07,'sine');break;
+      case 'correct':tone(523,.12,0,.09,'triangle');tone(659,.14,.12,.09,'triangle');tone(784,.4,.25,.10,'triangle');break;
+      case 'wrong':tone(250,.2,0,.11,'sawtooth',172);tone(175,.3,.2,.08,'sine');break;
+      case 'buzz':tone(680,.12,0,.09,'sawtooth');tone(450,.12,.115,.07,'triangle');break;
+      case 'tick':tone(810,.057,0,.045,'sine');break;
+      case 'timeout':tone(294,.28,0,.09,'triangle');tone(233,.37,.31,.10,'triangle');tone(175,.55,.72,.10,'triangle');break;
+      case 'cat':tone(350,.35,0,.10,'triangle',700);tone(640,.16,.30,.1,'sine');tone(510,.35,.47,.12,'triangle');break;
+      case 'auction':tone(233,.26,0,.14,'sawtooth');tone(466,.26,.18,.12,'triangle');noise(.08,.47,.13);tone(523,.31,.47,.1,'sine');break;
+      case 'round':tone(392,.28,0,.09,'triangle');tone(523,.33,.2,.09,'triangle');tone(659,.39,.45,.10,'triangle');break;
+      case 'victory':for(let i=0;i<10;i++)tone([392,494,587,784,988][i%5],.37,i*.15,.09,'triangle');noise(.3,.9,.13);break;
+    }
+  }
+  function setSound(on){state.sound=!!on;audioEnabled=!!on;$('btn-mute').textContent=on?'♪':'♪̸';$('btn-mute').classList.toggle('muted',!on);$('btn-mute').title=on?'Выключить звук':'Включить звук';save();if(on)sound('select')}
+  function beginGame(continueSaved){
+    if(continueSaved && stored){state=stored;state.roundRunning=false;if(state.question)state.question.running=false;if(state.final)state.final.running=false;}
+    else{if(stored && !window.confirm('Начать заново? Сохранённые результаты будут сброшены.'))return;state=makeFresh();stored=null;}
+    ensureAudio();
+    $('btn-continue').disabled=true;$('btn-start').disabled=true;
+    if(continueSaved){showGame();toast('Игра восстановлена. Таймеры остановлены — запустите их вручную.');}
+    else{$intro.classList.add('is-playing');sound('intro');setTimeout(showGame,3800)}
+  }
+  function showGame(){
+    $intro.hidden=true;$game.hidden=false;state.paused=false;tickAt=performance.now();
+    save();render();if(state.round===3 && state.final.phase==='result')sound('victory');
+  }
+  $('btn-start').addEventListener('click',()=>beginGame(false));
+  $('btn-continue').addEventListener('click',()=>beginGame(true));
+  function pushScoreHistory(){
+    const item={scores:state.scores.slice(),pickedBy:state.pickedBy,
+      question:state.question?JSON.parse(JSON.stringify(state.question)):null,
+      final:state.round===3?JSON.parse(JSON.stringify(state.final)):null};
+    state.history.push(item);if(state.history.length>36)state.history.shift();
+  }
+  function undoScore(){
+    if(!state.history.length)return toast('Пока нечего отменять');
+    const last=state.history.pop();state.scores=last.scores;state.pickedBy=last.pickedBy;
+    if(last.question && state.question && last.question.id===state.question.id)state.question=last.question;
+    if(last.final && state.round===3)state.final=last.final;
+    save();render();toast('Последнее изменение счёта отменено');
+  }
+  function adjustScore(player,delta){pushScoreHistory();state.scores[player]+=delta;save();render();sound('select');toast(`${PLAYERS[player]}: ${delta>0?'+':''}${delta}`)}
+  function selectPlayer(player){if(state.question)return;state.pickedBy=player;save();render();toast(`Следующий вопрос выбирает ${PLAYERS[player]}`)}
+
+  function render(){
+    if($game.hidden)return;
+    renderTop();renderPodiums();
+    if(state.round<3){$('board-view').hidden=false;$('final-view').hidden=true;renderBoard()}
+    else{$('board-view').hidden=true;$('final-view').hidden=false;renderFinal()}
+    renderQuestion();updateClockDisplays();$('btn-undo').disabled=!state.history.length;
+    $('btn-pause').title=state.paused?'Продолжить (P)':'Пауза (P)';
+    $('pause-icon').textContent=state.paused?'▶':'Ⅱ';$('pause-layer').hidden=!state.paused;
+    $('btn-mute').textContent=state.sound?'♪':'♪̸';$('btn-mute').classList.toggle('muted',!state.sound);
+  }
+  function renderTop(){
+    for(const btn of document.querySelectorAll('[data-nav]'))btn.classList.toggle('active',Number(btn.dataset.nav)===state.round);
+    $('round-label').textContent=state.round<3?`РАУНД ${['I','II','III'][state.round]} · ${ROUNDS[state.round]}`:'ФИНАЛ · ПОСЛЕДНИЙ ТОСТ';
+    const complete=state.round<3?qs.filter(q=>q.round===state.round && state.used.includes(q.id)).length:0;
+    $('progress-label').textContent=state.round<3?`${complete} / 30 ВОПРОСОВ`:'ПОСЛЕДНИЙ ТОСТ';
+    $('active-turn').textContent=state.round<3?`ВЫБИРАЕТ ${PLAYERS[state.pickedBy].toUpperCase()}`:'ФИНАЛЬНЫЕ СТАВКИ';
+    $('btn-next-round').textContent=state.round<3?(state.round===2?'ПЕРЕЙТИ К ФИНАЛУ →':'СЛЕДУЮЩИЙ РАУНД →'):'ИТОГИ ИГРЫ';
+    $('btn-next-round').disabled=state.round===3;
+  }
+  function renderBoard(){
+    const rows=qs.filter(x=>x.round===state.round);
+    let html='';
+    for(let i=0;i<6;i++){
+      const five=rows.filter(q=>q.theme===i);
+      if(!five.length)continue;
+      html+=`<div class="board-cell board-topic" title="${esc(five[0].themeName)}">${esc(five[0].themeName)}</div>`;
+      for(const q of five){
+        const played=state.used.includes(q.id);
+        html+=`<button type="button" class="board-cell board-value ${played?'played':''} ${q.type!=='normal'?'special':''}" data-qid="${q.id}" ${played?'disabled':''} aria-label="${esc(q.themeName)} за ${q.points}${played?', сыграно':''}">${played?'':q.points}${q.type!=='normal' && !played?'<span class="tile-corner">✦</span>':''}</button>`;
+      }
+    }
+    $('game-board').innerHTML=html;
+    document.querySelectorAll('[data-qid]').forEach(b=>b.addEventListener('click',()=>openQuestion(b.dataset.qid)));
+  }
+  function renderPodiums(){
+    $('podiums').innerHTML=PLAYERS.map((name,i)=>{
+      const locked=state.question && state.question.buzzer===i;
+      return `<div class="podium ${state.pickedBy===i && state.round<3?'chosen':''} ${locked?'buzzing':''}" data-podium="${i}" role="group" aria-label="${name}, ${state.scores[i]} очков">
+       <div class="podium-top"><div class="podium-name">${name.toUpperCase()}</div><span class="podium-key">${i+1}</span></div>
+       <div class="podium-score ${state.scores[i]<0?'negative':''}">${formatScore(state.scores[i])}</div>
+       <div class="podium-controls"><button class="podium-adjust" data-adj="${i},-100" title="Снять 100 очков">−</button><button class="podium-adjust" data-adj="${i},100" title="Добавить 100 очков">+</button></div>
+      </div>`;
+    }).join('');
+    document.querySelectorAll('[data-adj]').forEach(b=>b.addEventListener('click',e=>{stop(e);const [i,v]=b.dataset.adj.split(',').map(Number);adjustScore(i,v)}));
+    document.querySelectorAll('[data-podium]').forEach(b=>b.addEventListener('click',e=>{if(e.target.closest('[data-adj]'))return;selectPlayer(Number(b.dataset.podium))}));
+  }
+  function navTo(index){
+    if(state.question)return toast('Сначала завершите открытый вопрос');
+    if(index===state.round)return;
+    state.roundRunning=false;
+    if(state.final)state.final.running=false;
+    state.round=index;
+    sound('round');save();render();
+  }
+  document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>navTo(Number(b.dataset.nav))));
+  $('btn-next-round').addEventListener('click',()=>navTo(Math.min(3,state.round+1)));
+  function openQuestion(id){
+    if(state.paused||state.question||state.round>2)return;
+    if(state.used.includes(id))return;
+    const q=lookup.get(id);if(!q || q.round!==state.round)return;
+    state.question={id,phase:q.type==='cat'?'cat':q.type==='auction'?'auction':'live',
+      picker:state.pickedBy,assigned:null,auctionPlayer:null,auctionStake:q.points,
+      buzzer:null,attempted:[],correctPlayer:null,started:false,running:false,
+      remaining:state.qDefault,showAnswer:false,timeout:false};
+    if(state.roundRemaining[state.round]>0)state.roundRunning=true;
+    sound(q.type==='cat'?'cat':q.type==='auction'?'auction':'select');
+    save();render();
+  }
+  function questionValue(){if(!state.question)return 0;const q=lookup.get(state.question.id);return q.type==='auction'?state.question.auctionStake:q.points}
+  function finishSetupCat(target){
+    if(!state.question || state.question.phase!=='cat')return;
+    if(target===state.question.picker)return toast('Кота нужно передать одному из соперников');
+    state.question.assigned=target;state.question.buzzer=target;state.question.phase='live';state.question.remaining=state.qDefault;
+    sound('reveal');save();render();toast(`Отвечает ${PLAYERS[target]}`)
+  }
+  function finishSetupAuction(player,stake){
+    if(!state.question || state.question.phase!=='auction')return;
+    const q=lookup.get(state.question.id);
+    const max=Math.max(q.points,state.scores[player]);
+    const n=cleanPoints(stake);
+    if(n<q.points || n>max){toast(`Ставка: от ${q.points} до ${max} очков`);return}
+    state.question.auctionPlayer=player;state.question.auctionStake=n;state.question.buzzer=player;state.question.phase='live';
+    sound('reveal');save();render();toast(`Аукцион: ${PLAYERS[player]}, ставка ${n}`);
+  }
+  function questionStartTimer(){if(!state.question || state.question.phase!=='live' || state.paused)return;
+    if(state.question.remaining<=0){state.question.remaining=state.qDefault;state.question.timeout=false}
+    state.question.started=true;state.question.running=!state.question.running;
+    tickAt=performance.now();save();render();
+  }
+  function buzz(player){
+    const q=state.question;
+    if(!q||q.phase!=='live'||state.paused)return;
+    const data=lookup.get(q.id);
+    if(q.attempted.includes(player))return;
+    if(data.type!=='normal' && q.assigned!==player && q.auctionPlayer!==player)return;
+    if(q.buzzer!==null && q.buzzer!==player)return;
+    q.buzzer=player;q.running=false;
+    sound('buzz');save();render();
+  }
+  function scoreQuestion(player,correct){
+    const q=state.question;if(!q||(q.phase!=='live'&&q.phase!=='answer')||state.paused||q.correctPlayer!==null)return;
+    const data=lookup.get(q.id);const special=data.type!=='normal';
+    if(q.attempted.includes(player))return;
+    if(special && ((data.type==='cat' && q.assigned!==player)||(data.type==='auction' && q.auctionPlayer!==player)))return;
+    if(q.buzzer!==null && q.buzzer!==player)return toast(`Сейчас отвечает ${PLAYERS[q.buzzer]}`);
+    const amount=questionValue();pushScoreHistory();
+    state.scores[player]+=correct?amount:-amount;
+    q.attempted.push(player);q.buzzer=null;
+    if(correct){
+      q.correctPlayer=player;q.showAnswer=true;q.phase='answer';q.running=false;state.pickedBy=player;sound('correct');
+    }else{
+      sound('wrong');
+      if(special || q.attempted.length>=3 || q.showAnswer){q.showAnswer=true;q.phase='answer';q.running=false}
+      else{q.running=q.started && q.remaining>0;}
+    }
+    save();render();toast(`${PLAYERS[player]} ${correct?'+':'−'}${amount}`);
+  }
+  function revealAnswer(){if(!state.question || state.paused)return;
+    state.question.showAnswer=true;state.question.phase='answer';state.question.running=false;sound('reveal');save();render();}
+  function skipQuestion(){revealAnswer()}
+  function closeQuestion(){
+    if(!state.question)return;
+    const id=state.question.id;
+    if(!state.used.includes(id))state.used.push(id);
+    state.question=null;
+    const done=qs.filter(q=>q.round===state.round).every(q=>state.used.includes(q.id));
+    if(done){state.roundRunning=false;toast('Раунд завершён. Можно переходить дальше.');sound('round')}
+    save();render();
+  }
+  function cancelQuestion(){
+    if(!state.question)return;
+    if(state.question.attempted.length){toast('По вопросу уже начислялись очки. Завершите его через ответ.');return}
+    state.question=null;save();render();toast('Вопрос возвращён на табло');
+  }
+  function catSVG(){return `<svg class="special-icon" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="catgold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffebba"/><stop offset="1" stop-color="#c8903a"/></linearGradient></defs><path fill="url(#catgold)" d="M47 58 40 14 69 31Q85 24 100 31L130 14 121 63Q141 74 138 97 136 120 90 121L75 121Q33 115 30 92 29 70 47 58Z"/><path fill="#082959" d="M62 75Q74 67 83 77Q70 83 62 75ZM94 77Q105 67 117 75Q106 84 94 77Z"/><path stroke="#082959" stroke-width="3" stroke-linecap="round" d="m87 89-5 5 5 4 5-4Z M49 91H19M50 99l-29 12m98-20h29m-28 8 30 13" fill="none"/></svg>`}
+  function auctionSVG(){return `<svg class="special-icon" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(82 55) rotate(-35)" fill="#ecd088" stroke="#8e6825" stroke-width="3"><rect x="-28" y="-41" width="56" height="18" rx="4"/><rect x="-24" y="-24" width="48" height="32" rx="3"/><rect x="-8" y="8" width="16" height="54" rx="3"/></g><ellipse cx="90" cy="117" rx="50" ry="8" fill="#efc16b"/><path d="M39 106h103v11H39Z" fill="#ba813c"/></svg>`}
+  function renderQuestion(){
+    const session=state.question;
+    if(!session){$modal.hidden=true;$modal.innerHTML='';return}
+    $modal.hidden=false;
+    if(session.phase==='cat')return renderSpecialCat();
+    if(session.phase==='auction')return renderSpecialAuction();
+    const q=lookup.get(session.id), amount=questionValue();
+    const assigned=q.type==='cat'?session.assigned:q.type==='auction'?session.auctionPlayer:null;
+    const left= Math.max(0,Math.ceil(session.remaining));
+    const pct=Math.max(0,Math.min(100,session.remaining/state.qDefault*100));
+    let leftContent='';
+    if(!session.started)leftContent='ТАЙМЕР ГОТОВ';
+    else if(session.buzzer!==null)leftContent='ИГРОК ОТВЕЧАЕТ';
+    else if(session.timeout)leftContent='ВРЕМЯ ИСТЕКЛО';
+    else if(session.running)leftContent='ИДЁТ ОТСЧЁТ';
+    else leftContent='ОТСЧЁТ ОСТАНОВЛЕН';
+    const allowed=assigned===null?[0,1,2]:[assigned];
+    let responderHTML='';
+    if(session.phase==='live' && !session.showAnswer){
+      responderHTML=`<div class="question-live-status">${session.buzzer!==null?`Отвечает: <strong>${esc(PLAYERS[session.buzzer])}</strong> — оцените ответ`:'Для ответа нажмите кнопку игрока или клавиши 1 / 2 / 3'}</div><div class="responders">
+      ${allowed.map(i=>`<button type="button" class="responder ${session.buzzer===i?'locked':''} ${session.attempted.includes(i)?'attempted':''}" data-buzz="${i}" ${session.attempted.includes(i)||session.buzzer!==null&&session.buzzer!==i?'disabled':''}>${i+1}. ${esc(PLAYERS[i])}</button>`).join('')}</div>`;
+    }
+    let scoringHTML='';
+    if(session.phase==='live' && session.buzzer!==null){
+      const pl=session.buzzer;
+      scoringHTML=`<div class="scoring-banner"><div class="scoring-banner-title">ОТВЕТ ИГРОКА: ${esc(PLAYERS[pl]).toUpperCase()}</div><div class="scoring-rows"><button class="score-action score-action--good" data-score="${pl},yes">✓ ПРАВИЛЬНО <span class="sub">+${amount} очков</span></button><button class="score-action score-action--bad" data-score="${pl},no">✕ ОШИБКА <span class="sub">−${amount} очков</span></button><button class="score-action" id="btn-unbuzz">ОТМЕНИТЬ СИГНАЛ<span class="sub">без изменения счёта</span></button></div></div>`;
+    }
+    if(session.phase==='answer' && session.correctPlayer!==null){scoringHTML=`<div class="question-live-status">✓ ${esc(PLAYERS[session.correctPlayer])} получает ${amount} очков</div>`}
+    if(session.phase==='answer' && session.correctPlayer===null){
+      const available=allowed.filter(i=>!session.attempted.includes(i) && (session.buzzer===null || session.buzzer===i));
+      scoringHTML=`<div class="scoring-banner"><div class="scoring-banner-title">ОТВЕТ ОТКРЫТ · ЗАФИКСИРУЙТЕ РЕЗУЛЬТАТ ИЛИ ЗАВЕРШИТЕ БЕЗ НАЧИСЛЕНИЯ</div>
+      <div class="scoring-rows">${available.map(i=>`<div class="post-reveal-player"><div class="post-reveal-name">${esc(PLAYERS[i])}</div><div class="post-reveal-actions"><button class="score-action score-action--good" data-score="${i},yes">✓ +${amount}</button><button class="score-action score-action--bad" data-score="${i},no">✕ −${amount}</button></div></div>`).join('')}</div></div>`;
+    }
+    $modal.innerHTML=`<div class="modal-shell" role="dialog" aria-modal="true" aria-label="Вопрос за ${amount}">
+      <div class="modal-head"><div><div class="modal-head-title">${esc(q.themeName)} · ${amount} ОЧКОВ</div><div class="modal-head-sub">${q.type==='cat'?'КОТ В МЕШКЕ':q.type==='auction'?'ВОПРОС-АУКЦИОН':'ВОПРОС'} ${assigned!==null?' · ОТВЕЧАЕТ '+esc(PLAYERS[assigned]).toUpperCase():''}</div></div><button class="modal-close" id="close-question" type="button" title="Вернуть вопрос на табло, если очки ещё не менялись">${session.attempted.length?'● В ИГРЕ':'✕ НАЗАД'}</button></div>
+      <div class="question-area"><div class="question-text">${esc(q.q)}</div></div>
+      <div class="answer-panel ${session.showAnswer?'':'is-hidden'}"><div class="answer-heading">ПРАВИЛЬНЫЙ ОТВЕТ</div><div class="answer-text">${esc(q.a)}</div></div>
+      <div class="question-bottom"><div class="question-timer"><div class="timer-ring ${session.remaining<=7?'critical':''}" id="question-timer-ring" style="--angle:${pct}%"><span id="question-seconds">${left}</span></div><div><div class="timer-description">ВРЕМЯ НА ОТВЕТ</div><div class="timer-current-state" id="question-timer-state">${leftContent}</div></div></div>
+      <div class="question-actions">
+        ${session.phase==='live'?`<button class="btn btn-ghost" id="btn-question-clock">${session.running?'Ⅱ ПАУЗА ТАЙМЕРА':session.started?'▶ ПРОДОЛЖИТЬ ОТСЧЁТ':'▶ НАЧАТЬ ОТСЧЁТ'}</button><button class="btn btn-secondary" id="btn-reveal-answer">ПОКАЗАТЬ ОТВЕТ</button>`:
+        `<button class="btn btn-ghost" id="btn-undo-modal" ${state.history.length && state.history[state.history.length-1].question?.id===session.id?'':'disabled'}>↶ ОТМЕНИТЬ НАЧИСЛЕНИЕ</button><button class="btn btn-primary" id="btn-complete-question">ЗАВЕРШИТЬ ВОПРОС →</button>`}
+      </div></div>
+      ${responderHTML}${scoringHTML}
+    </div>`;
+    const button=$('close-question');if(button)button.addEventListener('click',cancelQuestion);
+    const start=$('btn-question-clock');if(start)start.addEventListener('click',questionStartTimer);
+    const reveal=$('btn-reveal-answer');if(reveal)reveal.addEventListener('click',revealAnswer);
+    const close=$('btn-complete-question');if(close)close.addEventListener('click',closeQuestion);
+    const modalUndo=$('btn-undo-modal');if(modalUndo)modalUndo.addEventListener('click',undoScore);
+    for(const b of $modal.querySelectorAll('[data-buzz]'))b.addEventListener('click',()=>buzz(Number(b.dataset.buzz)));
+    for(const b of $modal.querySelectorAll('[data-score]'))b.addEventListener('click',()=>{const [p,right]=b.dataset.score.split(',');scoreQuestion(Number(p),right==='yes')});
+    if($('btn-unbuzz'))$('btn-unbuzz').addEventListener('click',()=>{session.buzzer=null;session.running=session.started&&session.remaining>0;save();render()});
+  }
+  function renderSpecialCat(){
+    const s=state.question,q=lookup.get(s.id);
+    $modal.innerHTML=`<div class="modal-shell" role="dialog" aria-modal="true" aria-label="Кот в мешке">
+       <div class="modal-head"><div><div class="modal-head-title">НЕОЖИДАННЫЙ ПОВОРОТ</div><div class="modal-head-sub">ВОПРОС ЗА ${q.points} ОЧКОВ</div></div><button id="special-back" class="modal-close">✕ НАЗАД</button></div>
+       <div class="modal-presentation"><div class="special-pretitle">СПЕЦИАЛЬНЫЙ ВОПРОС</div>${catSVG()}<div class="special-title">КОТ В МЕШКЕ</div>
+       <p class="special-desc">Вопрос выбрал игрок <strong style="color:#ffe49e">${esc(PLAYERS[s.picker])}</strong>. По правилам «Кот в мешке» необходимо <strong>передать одному из двух соперников</strong>. Только он будет отвечать.</p>
+       <div class="special-pretitle">КОМУ ПЕРЕДАЁМ ВОПРОС?</div>
+       <div class="choice-grid">${PLAYERS.map((p,i)=>`<button class="choice" data-cat-target="${i}" ${i===s.picker?'disabled':''}><span class="choice-name">${esc(p.toUpperCase())}</span><span class="choice-score">${i===s.picker?'ВЫБРАЛ ВОПРОС':formatScore(state.scores[i])+' ОЧКОВ'}</span></button>`).join('')}</div>
+       <p class="special-note">Если вопрос выбирал другой игрок, сначала выберите его на игровом табло, закрыв эту карточку.</p></div>
+     </div>`;
+    $('special-back').addEventListener('click',cancelQuestion);
+    for(const b of $modal.querySelectorAll('[data-cat-target]'))b.addEventListener('click',()=>finishSetupCat(Number(b.dataset.catTarget)));
+  }
+  function renderSpecialAuction(){
+    const s=state.question,q=lookup.get(s.id);
+    $modal.innerHTML=`<div class="modal-shell" role="dialog" aria-modal="true" aria-label="Аукцион">
+     <div class="modal-head"><div><div class="modal-head-title">СПЕЦИАЛЬНЫЙ ВОПРОС</div><div class="modal-head-sub">НАЧАЛЬНАЯ ЦЕНА · ${q.points} ОЧКОВ</div></div><button class="modal-close" id="special-back">✕ НАЗАД</button></div>
+     <div class="modal-presentation"><div class="special-pretitle">СТАВКИ ПРИНЯТЫ</div>${auctionSVG()}<div class="special-title">АУКЦИОН</div>
+     <p class="special-desc">Проведите торги голосом. После торгов выберите победителя и укажите <strong>его окончательную ставку</strong>. Вопрос увидит только он.</p>
+     <div class="special-pretitle">ПОБЕДИТЕЛЬ ТОРГОВ</div><div class="choice-grid">${PLAYERS.map((p,i)=>`<button class="choice ${s.auctionPlayer===i?'active':''}" data-auction-player="${i}"><span class="choice-name">${esc(p.toUpperCase())}</span><span class="choice-score">${formatScore(state.scores[i])} ОЧКОВ</span></button>`).join('')}</div>
+     <div class="special-pretitle">СТАВКА (НЕ МЕНЬШЕ ${q.points})</div>
+     <div class="auction-stake"><button class="btn btn-ghost" id="stake-minus">−100</button><input id="auction-stake-input" type="number" min="${q.points}" step="100" value="${s.auctionStake||q.points}" inputmode="numeric" aria-label="Ставка аукциона"><button class="btn btn-ghost" id="stake-plus">+100</button></div>
+     <div class="special-actions"><button class="btn btn-ghost" id="stake-face">НОМИНАЛ</button><button class="btn btn-ghost" id="stake-all">ВА-БАНК</button><button class="btn btn-primary" id="stake-confirm">ОТКРЫТЬ ВОПРОС →</button></div>
+     <p class="special-note">Максимум — текущий положительный счёт игрока, но минимум равен стоимости ячейки. При нулевом балансе допускается номинальная ставка для домашнего формата.</p>
+     <div id="auction-error" class="inline-error" role="status"></div>
+     </div></div>`;
+    $('special-back').addEventListener('click',cancelQuestion);
+    for(const b of $modal.querySelectorAll('[data-auction-player]'))b.addEventListener('click',()=>{
+      s.auctionPlayer=Number(b.dataset.auctionPlayer);s.auctionStake=q.points;save();render();
+    });
+    $('stake-minus').addEventListener('click',()=>{const e=$('auction-stake-input');e.value=Math.max(q.points,cleanPoints(e.value)-100);s.auctionStake=cleanPoints(e.value);save()});
+    $('stake-plus').addEventListener('click',()=>{const e=$('auction-stake-input');e.value=Math.max(q.points,cleanPoints(e.value)+100);s.auctionStake=cleanPoints(e.value);save()});
+    $('stake-face').addEventListener('click',()=>{const e=$('auction-stake-input');e.value=q.points;s.auctionStake=q.points;save()});
+    $('stake-all').addEventListener('click',()=>{
+      if(s.auctionPlayer===null){$('auction-error').textContent='Сначала выберите игрока';return}
+      const all=Math.max(q.points,state.scores[s.auctionPlayer]);$('auction-stake-input').value=all;s.auctionStake=all;save();
+    });
+    $('auction-stake-input').addEventListener('change',()=>{s.auctionStake=cleanPoints($('auction-stake-input').value);save()});
+    $('stake-confirm').addEventListener('click',()=>{
+      if(s.auctionPlayer===null){$('auction-error').textContent='Сначала выберите победителя торгов';return}
+      finishSetupAuction(s.auctionPlayer,Number($('auction-stake-input').value));
+    });
+  }
+  function tick(){
+    const now=performance.now();const dt=Math.min(.5,(now-tickAt)/1000);tickAt=now;
+    if($game.hidden||state.paused)return;
+    let changes=false;
+    if(state.round<3 && state.roundRunning){
+      const old=state.roundRemaining[state.round];
+      state.roundRemaining[state.round]=Math.max(0,old-dt);changes=true;
+      if(old>0 && state.roundRemaining[state.round]<=0){state.roundRunning=false;sound('timeout');toast('Время раунда истекло. Можно продлить время в настройках.');}
+    }
+    if(state.question && state.question.running && state.question.phase==='live'){
+      const q=state.question;const old=q.remaining;q.remaining=Math.max(0,old-dt);changes=true;
+      if(old>0 && q.remaining<=0){q.running=false;q.timeout=true;sound('timeout');toast('Время на ответ истекло')}
+      else if(Math.ceil(old)>Math.ceil(q.remaining) && q.remaining<=5 && q.buzzer===null)sound('tick');
+    }
+    const f=state.final;
+    if(state.round===3 && f.phase==='question' && f.running){
+      const old=f.remaining;f.remaining=Math.max(0,old-dt);changes=true;
+      if(old>0 && f.remaining<=0){f.running=false;sound('timeout');toast('Финальный отсчёт завершён. Откройте ответ.');}
+      else if(Math.ceil(old)>Math.ceil(f.remaining) && f.remaining<=5)sound('tick');
+    }
+    if(changes){saveAccumulator+=dt;if(saveAccumulator>=1){save();saveAccumulator=0}updateClockDisplays()}
+  }
+  function updateClockDisplays(){
+    const t=$('round-timer');if(!t)return;
+    t.textContent=state.round<3?fmt(state.roundRemaining[state.round]):'ФИНАЛ';
+    t.classList.toggle('is-critical',state.round<3 && state.roundRemaining[state.round]<31);
+    const q=state.question;
+    if(q && q.phase==='live' && $('question-seconds')){
+      $('question-seconds').textContent=Math.ceil(Math.max(0,q.remaining));
+      const ring=$('question-timer-ring');if(ring){ring.style.setProperty('--angle',Math.max(0,Math.min(100,q.remaining/state.qDefault*100))+'%');ring.classList.toggle('critical',q.remaining<7)}
+      const s=$('question-timer-state');if(s)s.textContent=q.timeout?'ВРЕМЯ ИСТЕКЛО':q.buzzer!==null?'ИГРОК ОТВЕЧАЕТ':q.running?'ИДЁТ ОТСЧЁТ':q.started?'ОТСЧЁТ ОСТАНОВЛЕН':'ТАЙМЕР ГОТОВ';
+    }
+    const f=state.final;
+    if(state.round===3&& f.phase==='question' && $('final-seconds'))$('final-seconds').textContent=Math.ceil(Math.max(0,f.remaining));
+  }
+  setInterval(tick,100);
+  function toggleRoundClock(){if($game.hidden||state.round===3||state.paused)return;
+    if(state.roundRemaining[state.round]<=0)return toast('Для продолжения добавьте время в настройках');
+    state.roundRunning=!state.roundRunning;tickAt=performance.now();save();render();toast(state.roundRunning?'Таймер раунда запущен':'Таймер раунда остановлен');
+  }
+  el('.round-time').addEventListener('click',toggleRoundClock);
+  el('.round-time').style.cursor='pointer';el('.round-time').title='Нажмите, чтобы остановить или запустить время раунда';
+  function togglePause(){if($game.hidden)return;state.paused=!state.paused;tickAt=performance.now();save();render();if(!state.paused)sound('select')}
+  $('btn-pause').addEventListener('click',togglePause);$('btn-resume').addEventListener('click',togglePause);
+  $('btn-mute').addEventListener('click',()=>setSound(!state.sound));
+  $('btn-fullscreen').addEventListener('click',async()=>{
+    try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}
+    catch{toast('Полноэкранный режим недоступен в этом браузере')}
+  });
+  $('btn-undo').addEventListener('click',undoScore);
+  function openUtility(content,title='НАСТРОЙКИ'){
+    if(state.paused)return;
+    if(state.question)return toast('Закройте вопрос перед открытием настроек');
+    $modal.hidden=false;
+    $modal.innerHTML=`<div class="modal-shell" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-head"><div class="modal-head-title">${esc(title)}</div><button class="modal-close" id="close-utility">✕ ЗАКРЫТЬ</button></div><div class="modal-presentation">${content}</div></div>`;
+    $('close-utility').addEventListener('click',()=>{$modal.hidden=true;$modal.innerHTML=''});
+  }
+  $('btn-settings').addEventListener('click',()=>{
+    openUtility(`<div class="special-title" style="font-size:46px">НАСТРОЙКИ</div><div class="settings-form">
+       <div class="settings-row"><label for="cfg-round">Длительность раунда (мин.)</label><input id="cfg-round" type="number" min="1" max="60" step="1" value="${Math.round(state.roundDefault/60)}"></div>
+       <div class="settings-row"><label for="cfg-answer">Время на ответ (сек.)</label><input id="cfg-answer" type="number" min="5" max="180" step="5" value="${state.qDefault}"></div>
+       <div class="settings-row"><label for="cfg-volume">Громкость звука</label><input id="cfg-volume" type="range" min="0" max="100" value="${Math.round(state.volume*100)}"></div>
+       <div class="settings-notes">Таймер текущего раунда можно запустить или остановить нажатием на часы сверху. При изменении длительности оставшееся время пересчитывается с сохранением уже прошедших минут. После закрытия вкладки результаты сохраняются на этом устройстве.</div>
+       <div class="special-actions"><button class="btn btn-primary" id="settings-save">СОХРАНИТЬ НАСТРОЙКИ</button><button class="btn btn-secondary" id="settings-add-time">+ 2 МИНУТЫ К РАУНДУ</button></div>
+       <div class="special-actions"><button class="btn btn-danger" id="settings-reset">СБРОСИТЬ ВСЮ ИГРУ</button></div>
+     </div>`, 'ПАРАМЕТРЫ ИГРЫ');
+    $('settings-save').addEventListener('click',()=>{
+      const newMinutes=Math.max(1,Math.min(60,cleanPoints($('cfg-round').value)));
+      const newQ=Math.max(5,Math.min(180,cleanPoints($('cfg-answer').value)));
+      const delta=newMinutes*60-state.roundDefault;
+      state.roundRemaining=state.roundRemaining.map(x=>Math.max(0,x+delta));state.roundDefault=newMinutes*60;
+      state.qDefault=newQ;state.volume=Number($('cfg-volume').value)/100;
+      save();$modal.hidden=true;$modal.innerHTML='';render();toast('Настройки сохранены');
+    });
+    $('settings-add-time').addEventListener('click',()=>{
+      if(state.round<3){state.roundRemaining[state.round]+=120;save();render();toast('Добавлено две минуты');$modal.hidden=true;$modal.innerHTML=''}
+    });
+    $('settings-reset').addEventListener('click',()=>{
+      if(!window.confirm('Удалить все результаты, сыгранные вопросы и ставки? Действие необратимо.'))return;
+      state=makeFresh();save();$modal.hidden=true;$modal.innerHTML='';render();toast('Игра сброшена');
+    });
+  });
+  $('btn-help').addEventListener('click',()=>{
+    openUtility(`<div class="special-title" style="font-size:50px">ПРАВИЛА</div><div class="help-list">
+      <p><strong>Обычный вопрос.</strong> Игрок выбирает рубрику и номинал. Ведущий читает вопрос, запускает таймер. Готовый ответить игрок нажимает кнопку или клавиши <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. Ведущий фиксирует правильный или неверный ответ: стоимость добавляется либо снимается. После ошибки другой игрок может ответить.</p>
+      <p><strong>Кот в мешке.</strong> Выбравший вопрос обязан передать его одному из соперников. Отвечает только получивший «кота».</p>
+      <p><strong>Аукцион.</strong> Игроки проводят торги. Победитель отвечает один; на кону — его окончательная ставка. Кнопка «ва-банк» ставит весь положительный счёт.</p>
+      <p><strong>Финал.</strong> Поочерёдно исключите шесть из семи тем, сделайте ставки, откройте последний вопрос и оцените ответы игроков. Побеждает набравший больше всего очков.</p>
+      <p><strong>Пауза.</strong> Кнопка <kbd>P</kbd> останавливает все таймеры. <kbd>M</kbd> — звук, <kbd>F</kbd> — полноэкранный режим, <kbd>Space</kbd> — вопросный таймер. Таймер раунда можно включить/остановить нажатием на часы сверху.</p>
+      <p><strong>Сохранение.</strong> Счёт, ячейки, финальные ставки и оставшееся время автоматически сохраняются в этом браузере. После повторного открытия нажмите «Продолжить».</p>
+    </div>`,'ПРАВИЛА И УПРАВЛЕНИЕ');
+  });
+  document.addEventListener('keydown',e=>{
+    const tag=e.target.tagName;const isEditing=['INPUT','TEXTAREA','SELECT'].includes(tag);
+    if(isEditing)return;
+    if($game.hidden)return;
+    if(e.code==='Escape' && !$modal.hidden && !state.question){$modal.hidden=true;$modal.innerHTML='';return}
+    if(['Digit1','Digit2','Digit3','Numpad1','Numpad2','Numpad3'].includes(e.code)){
+      const p=Number(e.code.slice(-1))-1;
+      if(state.question && state.question.phase==='live'){e.preventDefault();buzz(p)}
+      return;
+    }
+    if(e.code==='KeyP'){e.preventDefault();togglePause()}
+    if(e.code==='KeyM'){e.preventDefault();setSound(!state.sound)}
+    if(e.code==='KeyF'){$('btn-fullscreen').click()}
+    if(e.code==='Space' && state.question && state.question.phase==='live'){e.preventDefault();questionStartTimer()}
+  });
+  // Final: select a topic by excluding six others, then wager and answer.
+  function renderFinal(){
+    const f=state.final, root=$('final-main');
+    if(f.phase==='select'){
+      const remaining=QUESTIONS.final.length-f.eliminated.length;
+      root.innerHTML=`<div class="final-hint">Выберите последнюю тему: последовательно исключите <strong>шесть</strong> из семи названий. Осталась ${remaining===1?'одна тема':remaining+' тем(ы)'}.</div>
+       <div class="final-topics">${QUESTIONS.final.map(([topic],i)=>`<button class="final-topic ${f.eliminated.includes(i)?'eliminated':''} ${remaining===1&&!f.eliminated.includes(i)?'survivor':''}" data-exclude="${i}" aria-pressed="${f.eliminated.includes(i)}"><span>${esc(topic)}</span><span class="state">${f.eliminated.includes(i)?'× ИСКЛЮЧЕНО':'✦'}</span></button>`).join('')}</div>
+       <div class="final-continue"><button type="button" class="btn btn-ghost" id="final-restore">ВЕРНУТЬ ВСЕ ТЕМЫ</button><button type="button" class="btn btn-primary" id="final-to-wagers" ${remaining!==1?'disabled':''}>ПЕРЕЙТИ К СТАВКАМ →</button></div>`;
+      for(const b of root.querySelectorAll('[data-exclude]'))b.addEventListener('click',()=>{
+        const i=Number(b.dataset.exclude);
+        if(f.eliminated.includes(i))f.eliminated=f.eliminated.filter(x=>x!==i);
+        else if(f.eliminated.length<6)f.eliminated.push(i);else return toast('Последняя тема должна остаться');
+        f.topic=null;save();render();sound('select');
+      });
+      $('final-restore').addEventListener('click',()=>{f.eliminated=[];f.topic=null;save();render()});
+      $('final-to-wagers').addEventListener('click',()=>{
+        if(f.eliminated.length!==6)return;
+        f.topic=QUESTIONS.final.findIndex((_,i)=>!f.eliminated.includes(i));
+        f.phase='wagers';f.bets=state.scores.map(s=>s>0?Math.min(s,100):0);
+        save();render();sound('round');
+      });return;
+    }
+    if(f.phase==='wagers'){
+      root.innerHTML=`<div class="final-hint">Выбранная тема: <strong>${esc(QUESTIONS.final[f.topic][0])}</strong>. Каждый участник с положительным счётом делает ставку от 1 очка до своего текущего результата.</div>
+       <div class="final-wager-list">${PLAYERS.map((name,i)=>`<div class="wager-row"><div class="wager-info"><strong>${esc(name)}</strong><span>ТЕКУЩИЙ СЧЁТ: ${formatScore(state.scores[i])}</span></div>${state.scores[i]>0?`<input class="wager-input" type="number" min="1" max="${state.scores[i]}" step="1" data-wager="${i}" value="${f.bets[i]}" aria-label="Ставка ${esc(name)}">`:'<div style="font-size:12px;color:#99b2cb">ВНЕ ФИНАЛА · НЕТ ПОЛОЖИТЕЛЬНОГО СЧЁТА</div>'}</div>`).join('')}</div>
+       <div class="final-continue"><button type="button" class="btn btn-ghost" id="final-back-topics">← ВЫБОР ТЕМЫ</button><button type="button" class="btn btn-primary" id="final-show-question">ОТКРЫТЬ ФИНАЛЬНЫЙ ВОПРОС →</button></div>`;
+      for(const x of root.querySelectorAll('[data-wager]'))x.addEventListener('change',()=>{
+        const i=Number(x.dataset.wager);f.bets[i]=Math.max(1,Math.min(state.scores[i],cleanPoints(x.value)));x.value=f.bets[i];save();
+      });
+      $('final-back-topics').addEventListener('click',()=>{f.phase='select';save();render()});
+      $('final-show-question').addEventListener('click',()=>{
+        for(const x of root.querySelectorAll('[data-wager]')){const i=Number(x.dataset.wager);f.bets[i]=Math.max(1,Math.min(state.scores[i],cleanPoints(x.value)))}
+        f.phase='question';f.remaining=60;f.started=false;f.running=false;save();render();sound('reveal');
+      });return;
+    }
+    if(f.phase==='question' || f.phase==='answer'){
+      const topic=QUESTIONS.final[f.topic];
+      root.innerHTML=`<div class="final-q-card"><div class="final-q-topic">${esc(topic[0]).toUpperCase()}</div>
+        <div class="final-q-text">${esc(topic[1])}</div>
+        ${f.phase==='answer'?`<div class="final-answer">${esc(topic[2])}</div>`:''}
+        <div class="final-continue">${f.phase==='question'?`<button class="btn btn-ghost" id="final-clock">${f.running?'Ⅱ ПАУЗА':'▶ '+(f.started?'ПРОДОЛЖИТЬ':'НАЧАТЬ')+' 60-СЕКУНДНЫЙ ОТСЧЁТ'} · <span id="final-seconds">${Math.ceil(f.remaining)}</span></button><button class="btn btn-primary" id="final-reveal">ПОКАЗАТЬ ОТВЕТ</button>`:'<span class="special-pretitle">ОЦЕНИТЕ ОТВЕТ КАЖДОГО ИГРОКА</span>'}</div></div>
+        ${f.phase==='answer'?`<div class="final-judgment">${PLAYERS.map((name,i)=>`<div class="judge-card"><div class="judge-name">${esc(name)}</div><div class="judge-bet">СТАВКА: ${formatScore(f.bets[i])}</div><div class="judge-buttons"><button type="button" class="good ${f.verdicts[i]===true?'active':''}" data-verdict="${i},yes" ${f.bets[i]<=0?'disabled':''}>✓ ВЕРНО</button><button type="button" class="bad ${f.verdicts[i]===false?'active':''}" data-verdict="${i},no" ${f.bets[i]<=0?'disabled':''}>✕ НЕВЕРНО</button></div></div>`).join('')}</div><div class="final-continue"><button type="button" id="final-finish" class="btn btn-primary">ПОДВЕСТИ ИТОГИ →</button></div>`:''}`;
+      if(f.phase==='question'){
+        $('final-clock').addEventListener('click',()=>{f.started=true;f.running=!f.running;tickAt=performance.now();save();render()});
+        $('final-reveal').addEventListener('click',()=>{f.phase='answer';f.running=false;save();render();sound('reveal')});
+      }else{
+        for(const b of root.querySelectorAll('[data-verdict]'))b.addEventListener('click',()=>{const [i,v]=b.dataset.verdict.split(',');f.verdicts[Number(i)]=v==='yes';save();render();sound('select')});
+        $('final-finish').addEventListener('click',()=>{
+          if(f.verdicts.some((v,i)=>f.bets[i]>0 && v===null))return toast('Отметьте верно/неверно для всех участников финала');
+          pushScoreHistory();
+          state.scores=state.scores.map((value,i)=>value+(f.bets[i]>0?(f.verdicts[i]?f.bets[i]:-f.bets[i]):0));
+          const highest=Math.max(...state.scores);f.winner=PLAYERS.map((_,i)=>i).filter(i=>state.scores[i]===highest);
+          f.phase='result';save();render();sound('victory');
+        });
+      }return;
+    }
+    if(f.phase==='result'){
+      const winner=f.winner.length===1?PLAYERS[f.winner[0]]:f.winner.map(i=>PLAYERS[i]).join(' и ');
+      root.innerHTML=`<div class="result-wrap"><div class="result-ribbon">✦ ПОБЕДИТЕЛЬ НОВОГОДНЕЙ ИГРЫ ✦</div><div class="result-name">${esc(winner).toUpperCase()}</div><div class="result-score">${f.winner.length===1?formatScore(state.scores[f.winner[0]])+' ОЧКОВ':'НИЧЬЯ'}</div><div class="result-grid">${PLAYERS.map((n,i)=>`<div class="result-player"><strong>${esc(n)}</strong><span>${formatScore(state.scores[i])}</span></div>`).join('')}</div><div class="final-continue"><button class="btn btn-primary" id="result-again">СЫГРАТЬ ЕЩЁ РАЗ ↻</button></div></div><div class="confetti-field">${Array.from({length:65},(_,i)=>`<i class="confetti-piece" style="left:${(i*53)%100}%;--duration:${4+(i%7)*.4}s;--delay:-${(i%13)*.4}s;--rot:${(i*31)%360}deg;--x:${((i%5)-2)*55}px;--col:${['#ffdd8e','#79ebd8','#fff3d4','#f39cba','#7dc0fb'][i%5]}"></i>`).join('')}</div>`;
+      $('result-again').addEventListener('click',()=>{if(!window.confirm('Начать новую игру и сбросить очки?'))return;state=makeFresh();save();render();sound('round')});
+    }
+  }
+  // Screen orientation/saving resilience
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){
+    if(state.question)state.question.running=false;
+    if(state.final)state.final.running=false;
+    state.roundRunning=false;save();
+  }else{tickAt=performance.now();render();}});
+  window.addEventListener('beforeunload',save);
+  document.addEventListener('fullscreenchange',()=>{$('btn-fullscreen').title=document.fullscreenElement?'Выйти из полноэкранного режима':'Во весь экран (F)'});
+})();
+</script>
+</body>
+</html>
