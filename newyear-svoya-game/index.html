@@ -39,7 +39,7 @@
 /* Player podiums */
 .podium-zone{width:min(1510px,96%);margin:auto auto 0;padding:16px 0 19px}.podium-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,1.35vw,22px)}.podium{position:relative;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#0f447b,#081937 64%,#030d25);box-shadow:0 16px 25px #0005,0 1px 0 #91c6e4 inset;border:1px solid #3b88a8;overflow:hidden;padding:7px 10px 9px;min-height:96px;transition:all .22s}.podium:before{content:"";position:absolute;left:-1px;right:-1px;top:0;height:6px;background:linear-gradient(90deg,#00deda,#adfc7b,#1ff5b5);box-shadow:0 0 16px #2affdf88}.podium.chosen{box-shadow:0 0 0 2px #e2ca65,0 0 25px #e2c76a3d,0 16px 25px #0005}.podium.buzzing{box-shadow:0 0 0 3px #ffd966,0 0 35px #ffc4377b;animation:buzzGlow .7s infinite alternate}@keyframes buzzGlow{to{box-shadow:0 0 0 3px #ffcd55,0 0 55px #ffc4379e}}.podium-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:5px 1px 0}.podium-name{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(14px,1.7vw,23px);letter-spacing:.09em;color:#f4e3b2}.podium-key{font-family:monospace;font-size:10px;border:1px solid #4d92ad;color:#a6d9e6;border-radius:4px;padding:3px 6px;background:#082a54}.podium-score{font-family:Impact,"Arial Narrow",Arial,sans-serif;font-size:clamp(29px,3.7vw,54px);font-variant-numeric:tabular-nums;letter-spacing:.06em;text-shadow:0 2px 16px #fcdb6945;color:#ffe49d;margin:0 3px;line-height:1.23}.podium-score.negative{color:#ff8c94}.podium-controls{display:flex;gap:6px;position:absolute;top:13px;right:47px;opacity:0;transition:.17s}.podium:hover .podium-controls,.podium:focus-within .podium-controls{opacity:1}.podium-adjust{width:25px;height:24px;border:1px solid #6db7d566;background:#09335e;color:#b1e6fd;border-radius:4px;font-size:14px}.podium-adjust:hover{background:#235c95}.bottom-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.small-btn{padding:8px 11px;background:#072b58ad;color:#9cc8e7;border:1px solid #3279ab65;border-radius:5px;letter-spacing:.08em;font-size:10px;font-weight:900}.small-btn:hover{color:white;border-color:#b3dffd}.small-btn--accent{color:#f7d787;border-color:#c49c50ad}
 /* Active question modal */
-.modal-layer{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);background:#010818d9;backdrop-filter:blur(15px);animation:fadeIn .27s both}.modal-shell{display:flex;flex-direction:column;width:min(1130px,99vw);max-height:calc(100dvh - 26px);border-radius:12px;border:1px solid #81bfe4;box-shadow:0 0 0 8px #153975,0 0 0 10px #83d8f294,0 35px 100px #000b;overflow:hidden;background:#071e53;animation:modalRise .43s cubic-bezier(.15,1,.4,1) both}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;background:linear-gradient(160deg,#08326f,#071e50);padding:11px clamp(15px,2.4vw,31px);border-bottom:1px solid #337db8}.modal-head-title{font-size:13px;color:#eac67e;letter-spacing:.16em;font-weight:900;text-transform:uppercase}.modal-head-sub{font-size:10px;color:#9ec8e5;letter-spacing:.08em;margin-top:3px}.modal-close{color:#92cdea;background:none;border:1px solid #4686b4;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.06em}.modal-close:hover{color:white;background:#2c6398}.question-area{min-height:220px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5.6vh,60px) clamp(20px,5vw,80px);background:radial-gradient(ellipse at 50% 0%,#184eae 0%,#0a3690 45%,#08276e 100%)}.question-area:before,.question-area:after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#78b8df6f,transparent)}.question-area:before{top:14px}.question-area:after{bottom:14px}.question-text{font-size:clamp(22px,3.1vw,42px);line-height:1.32;font-weight:800;text-align:center;letter-spacing:.007em;max-width:950px;margin:auto;color:#f5f8ff;text-wrap:balance;text-shadow:0 4px 11px #020f2a}.answer-panel{margin:0;background:linear-gradient(125deg,#d5bc78,#f6df9e,#c39647);color:#1c2a43;position:relative;padding:19px 35px;text-align:center;box-shadow:inset 0 1px #fff9}.answer-panel .answer-heading{color:#725221;font-size:10px;letter-spacing:.24em;font-weight:900;margin-bottom:7px}.answer-panel .answer-text{font-size:clamp(21px,2.8vw,34px);line-height:1.25;font-weight:900;word-break:normal}.answer-panel.is-hidden{display:none}.question-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center;padding:12px 21px;background:linear-gradient(180deg,#082553,#041633);border-top:1px solid #205b9d}.question-timer{display:flex;align-items:center;gap:12px;min-width:0}.timer-ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative;flex-shrink:0;background:conic-gradient(#f6ce69 var(--angle,100%),#103e78 var(--angle,100%));box-shadow:0 0 12px #0008}.timer-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#08244c}.timer-ring span{position:relative;z-index:1;color:#ffe39c;font:28px Impact,sans-serif;font-variant-numeric:tabular-nums}.timer-ring.critical{background:conic-gradient(#ff6571 var(--angle,100%),#103e78 var(--angle,100%))}.timer-description{font-size:10px;letter-spacing:.08em;color:#9abbd8;font-weight:900}.timer-current-state{font-size:15px;font-weight:800;margin-top:3px;color:#e9f7ff}.question-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.question-actions .btn{min-height:42px;padding:10px 15px;font-size:11px}.responders{display:flex;gap:9px;padding:9px 18px 17px;background:#041633;justify-content:center;flex-wrap:wrap}.responder{border:1px solid #418bb5;background:linear-gradient(#164a82,#082c5a);color:#c7e9ff;border-radius:5px;min-width:110px;padding:9px 12px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.06em}.responder:hover:not(:disabled){border-color:#ffe09c;color:#ffe09c}.responder.locked{background:linear-gradient(#74541e,#4c360c);border-color:#f5d378;color:#fff1b1;box-shadow:0 0 18px #f1c24655}.responder.attempted{opacity:.42;text-decoration:line-through}.scoring-banner{padding:15px 18px;display:grid;gap:10px;text-align:center;background:#041733}.scoring-banner-title{font-size:11px;letter-spacing:.12em;color:#83bbe2;font-weight:900}.scoring-rows{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.score-action{border:1px solid #5393aa;background:#10396e;padding:10px 15px;color:#e2edfa;border-radius:6px;font-size:12px;font-weight:900;min-width:135px}.score-action:hover:not(:disabled){border-color:#f8d582}.score-action--good{border-color:#30d3a277;background:#075949cc}.score-action--bad{border-color:#f57b8488;background:#5b233bc9}.score-action .sub{display:block;color:#a5c3d9;font-size:10px;font-weight:600;margin-top:4px}.question-live-status{text-align:center;color:#b1d5e5;font-size:12px;padding:8px 12px 0}.question-live-status strong{color:#ffe198}.modal-presentation{padding:30px 34px 22px;text-align:center;background:radial-gradient(circle at 50% 5%,#1d68b7 0%,#0b3378 52%,#051b45 100%);flex:1;overflow:auto;min-height:340px}.special-pretitle{letter-spacing:.25em;font-weight:900;color:#a5dcf3;font-size:12px}.special-title{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(47px,7vw,84px);line-height:1.04;letter-spacing:.065em;color:#fbe2a0;text-shadow:0 5px 0 #92631c,0 0 40px #ffda844b;margin:7px auto 16px}.special-icon{height:116px;margin:15px auto 22px;filter:drop-shadow(0 0 25px #ffe0a25b)}.special-desc{font-size:15px;color:#d8eaff;line-height:1.5;max-width:680px;margin:0 auto 24px}.choice-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px auto 25px}.choice{border:1px solid #64b7e4;background:linear-gradient(#1b5794,#0a2b60);color:white;min-width:150px;padding:13px;border-radius:8px;box-shadow:0 8px 15px #0003;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center}.choice:hover:not(:disabled),.choice.active{border-color:#f1d27a;background:linear-gradient(#67542c,#25335d);box-shadow:0 0 24px #ffcd6049}.choice-name{font-size:14px;font-weight:900;letter-spacing:.09em}.choice-score{font-size:12px;color:#bad7eb}.choice.is-excluded{opacity:.38}.special-note{font-size:12px;color:#90b8d7;max-width:690px;margin:8px auto 16px}.auction-stake{display:flex;justify-content:center;gap:10px;align-items:center;margin:15px auto}.auction-stake input{width:135px;text-align:center;background:#051e47;border:1px solid #7fb9db;color:#ffe8a6;border-radius:5px;padding:12px;font:26px Impact,sans-serif;letter-spacing:.07em}.auction-stake .btn{min-width:49px}.special-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}.inline-error{color:#ff98a2;font-size:12px;font-weight:bold;min-height:20px}
+.modal-layer{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,28px);background:#010818d9;backdrop-filter:blur(15px);animation:fadeIn .27s both}.modal-shell{display:flex;flex-direction:column;width:min(1130px,99vw);max-height:calc(100dvh - 26px);border-radius:12px;border:1px solid #81bfe4;box-shadow:0 0 0 8px #153975,0 0 0 10px #83d8f294,0 35px 100px #000b;overflow:hidden;background:#071e53;animation:modalRise .43s cubic-bezier(.15,1,.4,1) both}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;background:linear-gradient(160deg,#08326f,#071e50);padding:11px clamp(15px,2.4vw,31px);border-bottom:1px solid #337db8}.modal-head-title{font-size:13px;color:#eac67e;letter-spacing:.16em;font-weight:900;text-transform:uppercase}.modal-head-sub{font-size:10px;color:#9ec8e5;letter-spacing:.08em;margin-top:3px}.modal-close{color:#92cdea;background:none;border:1px solid #4686b4;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:800;letter-spacing:.06em}.modal-close:hover{color:white;background:#2c6398}.question-area{min-height:220px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5.6vh,60px) clamp(20px,5vw,80px);background:radial-gradient(ellipse at 50% 0%,#184eae 0%,#0a3690 45%,#08276e 100%)}.question-area:before,.question-area:after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,#78b8df6f,transparent)}.question-area:before{top:14px}.question-area:after{bottom:14px}.question-text{font-size:clamp(22px,3.1vw,42px);line-height:1.32;font-weight:800;text-align:center;letter-spacing:.007em;max-width:950px;margin:auto;color:#f5f8ff;text-wrap:balance;text-shadow:0 4px 11px #020f2a}.answer-panel{margin:0;background:linear-gradient(125deg,#d5bc78,#f6df9e,#c39647);color:#1c2a43;position:relative;padding:19px 35px;text-align:center;box-shadow:inset 0 1px #fff9}.answer-panel .answer-heading{color:#725221;font-size:10px;letter-spacing:.24em;font-weight:900;margin-bottom:7px}.answer-panel .answer-text{font-size:clamp(21px,2.8vw,34px);line-height:1.25;font-weight:900;word-break:normal}.answer-panel.is-hidden{display:none}.question-bottom{display:flex;justify-content:flex-end;gap:15px;align-items:center;padding:12px 21px;background:linear-gradient(180deg,#082553,#041633);border-top:1px solid #205b9d}.question-timer{display:flex;align-items:center;gap:12px;min-width:0}.timer-ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;position:relative;flex-shrink:0;background:conic-gradient(#f6ce69 var(--angle,100%),#103e78 var(--angle,100%));box-shadow:0 0 12px #0008}.timer-ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#08244c}.timer-ring span{position:relative;z-index:1;color:#ffe39c;font:28px Impact,sans-serif;font-variant-numeric:tabular-nums}.timer-ring.critical{background:conic-gradient(#ff6571 var(--angle,100%),#103e78 var(--angle,100%))}.timer-description{font-size:10px;letter-spacing:.08em;color:#9abbd8;font-weight:900}.timer-current-state{font-size:15px;font-weight:800;margin-top:3px;color:#e9f7ff}.question-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.question-actions .btn{min-height:42px;padding:10px 15px;font-size:11px}.responders{display:flex;gap:9px;padding:9px 18px 17px;background:#041633;justify-content:center;flex-wrap:wrap}.responder{border:1px solid #418bb5;background:linear-gradient(#164a82,#082c5a);color:#c7e9ff;border-radius:5px;min-width:110px;padding:9px 12px;text-align:center;font-size:12px;font-weight:900;letter-spacing:.06em}.responder:hover:not(:disabled){border-color:#ffe09c;color:#ffe09c}.responder.locked{background:linear-gradient(#74541e,#4c360c);border-color:#f5d378;color:#fff1b1;box-shadow:0 0 18px #f1c24655}.responder.attempted{opacity:.42;text-decoration:line-through}.scoring-banner{padding:15px 18px;display:grid;gap:10px;text-align:center;background:#041733}.scoring-banner-title{font-size:11px;letter-spacing:.12em;color:#83bbe2;font-weight:900}.scoring-rows{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.score-action{border:1px solid #5393aa;background:#10396e;padding:10px 15px;color:#e2edfa;border-radius:6px;font-size:12px;font-weight:900;min-width:135px}.score-action:hover:not(:disabled){border-color:#f8d582}.score-action--good{border-color:#30d3a277;background:#075949cc}.score-action--bad{border-color:#f57b8488;background:#5b233bc9}.score-action .sub{display:block;color:#a5c3d9;font-size:10px;font-weight:600;margin-top:4px}.question-live-status{text-align:center;color:#b1d5e5;font-size:12px;padding:8px 12px 0}.question-live-status strong{color:#ffe198}.modal-presentation{padding:30px 34px 22px;text-align:center;background:radial-gradient(circle at 50% 5%,#1d68b7 0%,#0b3378 52%,#051b45 100%);flex:1;overflow:auto;min-height:340px}.special-pretitle{letter-spacing:.25em;font-weight:900;color:#a5dcf3;font-size:12px}.special-title{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(47px,7vw,84px);line-height:1.04;letter-spacing:.065em;color:#fbe2a0;text-shadow:0 5px 0 #92631c,0 0 40px #ffda844b;margin:7px auto 16px}.special-icon{height:116px;margin:15px auto 22px;filter:drop-shadow(0 0 25px #ffe0a25b)}.special-desc{font-size:15px;color:#d8eaff;line-height:1.5;max-width:680px;margin:0 auto 24px}.choice-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px auto 25px}.choice{border:1px solid #64b7e4;background:linear-gradient(#1b5794,#0a2b60);color:white;min-width:150px;padding:13px;border-radius:8px;box-shadow:0 8px 15px #0003;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center}.choice:hover:not(:disabled),.choice.active{border-color:#f1d27a;background:linear-gradient(#67542c,#25335d);box-shadow:0 0 24px #ffcd6049}.choice-name{font-size:14px;font-weight:900;letter-spacing:.09em}.choice-score{font-size:12px;color:#bad7eb}.choice.is-excluded{opacity:.38}.special-note{font-size:12px;color:#90b8d7;max-width:690px;margin:8px auto 16px}.auction-stake{display:flex;justify-content:center;gap:10px;align-items:center;margin:15px auto}.auction-stake input{width:135px;text-align:center;background:#051e47;border:1px solid #7fb9db;color:#ffe8a6;border-radius:5px;padding:12px;font:26px Impact,sans-serif;letter-spacing:.07em}.auction-stake .btn{min-width:49px}.special-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}.inline-error{color:#ff98a2;font-size:12px;font-weight:bold;min-height:20px}
 /* final */
 .final-view{width:min(1420px,96%);margin:0 auto;flex:1}.final-stage-header{text-align:center;margin:16px auto 22px}.final-stage-header .crown-line{color:#dfc378;letter-spacing:.22em;font-size:13px;font-weight:900}.final-stage-header .crown-line span{margin:0 20px}.final-stage-header p{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(35px,5vw,62px);color:#fff1bd;letter-spacing:.1em;margin:6px 0;text-transform:uppercase;text-shadow:0 4px 20px #000}.final-hint{text-align:center;color:#c7d9ed;font-size:15px;margin:5px auto 23px}.final-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:900px;margin:0 auto 20px}.final-topic{min-height:66px;background:linear-gradient(120deg,#1b4992,#0e2d71);border:1px solid #699ddd;color:#fff;text-align:left;border-radius:5px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:clamp(14px,1.45vw,18px);font-weight:900}.final-topic:hover{border-color:#e6c777}.final-topic.eliminated{opacity:.3;text-decoration:line-through;filter:grayscale(.8)}.final-topic.survivor{background:linear-gradient(130deg,#74602a,#3a3979);border-color:#ffe3a2;box-shadow:0 0 22px #e9c76648}.final-topic .state{color:#ffd881;font-size:11px;white-space:nowrap}.final-topic:nth-child(7){grid-column:1/-1}.final-continue{margin:15px auto;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.final-wager-list{max-width:900px;margin:12px auto;display:grid;gap:10px}.wager-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border:1px solid #547dbc;background:#0a2a63b8;border-radius:7px}.wager-info strong{display:block;color:#ffe2a1;font-family:Impact,sans-serif;font-size:23px;letter-spacing:.05em}.wager-info span{font-size:11px;color:#9dbfe0}.wager-input{border:1px solid #7fafdb;border-radius:5px;background:#021e4c;color:#ffecaa;padding:11px;width:140px;text-align:right;font-size:19px;font-weight:900}.final-q-card{max-width:1010px;margin:10px auto 23px;padding:22px;border:1px solid #88bbd8;border-radius:8px;background:linear-gradient(145deg,#124e9b,#092b71);box-shadow:0 25px 35px #0004}.final-q-topic{color:#ffde9a;font-size:12px;letter-spacing:.16em;font-weight:900;text-align:center}.final-q-text{font-size:clamp(23px,3vw,37px);font-weight:800;text-align:center;line-height:1.32;padding:20px 10px;text-wrap:balance}.final-answer{background:#efce86;color:#1a3155;padding:16px;border-radius:6px;text-align:center;font-size:clamp(22px,2.5vw,30px);font-weight:900;margin-top:12px}.final-judgment{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px auto;max-width:930px}.judge-card{padding:15px;background:#09285c;border:1px solid #5188b2;border-radius:8px;display:grid;gap:8px}.judge-name{font-weight:900;color:#f8dda0;letter-spacing:.07em}.judge-bet{font-size:11px;color:#9ec2df}.judge-buttons{display:flex;gap:5px}.judge-buttons button{flex:1;padding:9px 4px;border:1px solid #4e97b5;background:#0c4273;color:white;border-radius:4px;font-size:11px;font-weight:900}.judge-buttons button.good.active{background:#086a47;border-color:#40e9a1}.judge-buttons button.bad.active{background:#90344c;border-color:#ff9baa}.judge-buttons button[disabled]{opacity:.25}.result-wrap{text-align:center;padding:25px 15px 33px}.result-ribbon{color:#a7d6ef;letter-spacing:.3em;font-weight:900;font-size:13px}.result-name{font-family:Impact,"Arial Narrow",sans-serif;font-size:clamp(48px,7vw,95px);color:#ffe49e;text-shadow:0 3px 30px #efbb5780;letter-spacing:.08em;margin:6px auto}.result-score{font-family:Impact,sans-serif;font-size:clamp(32px,5vw,63px);color:white}.result-grid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:25px auto}.result-player{min-width:180px;padding:15px;border:1px solid #7396b7;border-radius:6px;background:#0c2d61}.result-player strong{display:block;font-size:19px;color:#fbe2ac}.result-player span{display:block;font-family:Impact,sans-serif;font-size:37px}.confetti-field{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:80}.confetti-piece{position:absolute;width:7px;height:14px;top:-20px;opacity:.9;animation:confettiFall var(--duration) linear var(--delay) infinite;transform:rotate(var(--rot));background:var(--col)}@keyframes confettiFall{to{transform:translate3d(var(--x),110vh,0) rotate(960deg)}}
 /* pause and settings */
@@ -51,6 +51,33 @@
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .post-reveal-player{min-width:145px;border:1px solid #396e9c;background:#0a2b57;padding:8px 10px;border-radius:6px}.post-reveal-name{color:#ffe5a0;font-size:12px;letter-spacing:.1em;font-weight:900;margin-bottom:7px}.post-reveal-actions{display:flex;gap:6px}.post-reveal-actions .score-action{min-width:65px;flex:1;padding:9px 5px;font-size:12px}.modal-shell{overflow:auto;scrollbar-color:#3777af #071938;scrollbar-width:thin}
+
+/* Auction turn-by-turn bid board */
+.auction-presentation{padding:18px 24px;min-height:0}.auction-heading{font-size:clamp(35px,5vw,62px);margin:2px 0 12px}.auction-topline{display:flex;justify-content:center;gap:20px;align-items:center;flex-wrap:wrap;margin:8px auto 15px}.auction-topline>div{min-width:195px;border:1px solid #6caddc;padding:9px 16px;border-radius:8px;background:#041e4c;display:grid;gap:4px}.auction-topline span{font-size:10px;letter-spacing:.14em;color:#a8cee9;font-weight:900}.auction-topline strong{font:clamp(25px,3vw,40px) Impact,'Arial Narrow',sans-serif;color:#ffe19b}.auction-topline small{color:#7edee4;font-size:10px;font-weight:900}.auction-players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px auto;max-width:780px}.auction-player{border:1px solid #447fa6;border-radius:8px;display:grid;gap:5px;padding:12px 8px;background:#082857;color:#d0e7f8}.auction-player strong{font-weight:900;font-size:clamp(13px,1.8vw,20px)}.auction-player span,.auction-player small{font-size:11px}.auction-player small{color:#9bc5e0;font-weight:800}.auction-player.winning{border-color:#f8d678;background:#493f2a;color:#fff4d3;box-shadow:0 0 15px #f4cb6535}.auction-player.passed{opacity:.42}.auction-current{border-radius:8px;border:1px solid #82c5f9;padding:12px 18px;margin:12px auto;max-width:650px;display:grid;gap:4px;background:#031a42}.auction-current span{font-size:10px;font-weight:900;letter-spacing:.18em;color:#9ebbdc}.auction-current strong{font-size:24px;color:#ffe4a8}.auction-current em{font-size:12px;font-style:normal;color:#a8c9ef}.auction-control{margin:12px auto}.auction-control .auction-stake{margin:10px auto}.auction-only-allin{color:#e4b46c;font-size:12px}.auction-rules{margin:14px auto;line-height:1.55}.auction-log{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:10px auto 0}.auction-log span{background:#031a4288;padding:5px 8px;border:1px solid #5486b055;border-radius:20px;font-size:10px;color:#a4d5fb}@media(max-width:600px){.auction-presentation{padding:12px 9px}.auction-topline{gap:7px}.auction-topline>div{min-width:125px}.auction-players{gap:4px}.auction-player{padding:9px 3px}.auction-player strong{font-size:11px}.auction-player span{font-size:10px}.auction-player small{font-size:9px}}
+
+/* v15 viewport-locked responsive layout. Single screen; no browser scrolling. */
+html,body{height:100%;width:100%;overflow:hidden!important;overscroll-behavior:none}
+.television{height:var(--actual-vh,100dvh);min-height:0!important;max-height:var(--actual-vh,100dvh);overflow:hidden!important}
+.game-shell{height:100%;min-height:0!important;max-height:100%;overflow:hidden;display:flex;flex-direction:column}
+.topbar{height:clamp(54px,10dvh,82px);min-height:0!important;flex:0 0 auto;padding-block:4px}
+.subhead{height:clamp(31px,6.6dvh,72px);min-height:0!important;flex:0 0 auto}
+.board-view{flex:1 1 0;min-height:0!important;width:min(1510px,98%);overflow:hidden}
+.board-edge{flex:1 1 0;min-height:0;height:100%;display:flex;overflow:hidden!important;padding:clamp(2px,.5vw,7px)}
+.game-board{height:100%;width:100%;max-width:100%;min-width:0!important;min-height:0!important;grid-template-columns:minmax(0,1.9fr) repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(1px,.18vw,3px);padding:clamp(1px,.15vw,3px)}
+.board-cell{min-height:0;min-width:0;overflow:hidden}.board-topic{padding:2px clamp(2px,.8vw,11px);font-size:clamp(9px,1.26vw,19px);letter-spacing:0;overflow-wrap:anywhere;line-height:1.04}.board-value{font-size:clamp(16px,3.8vw,54px);white-space:nowrap;line-height:1}
+.board-footer{height:clamp(12px,2.2dvh,25px);min-height:0;flex:0 0 auto;margin:3px 1px 1px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-size:clamp(7px,.9vw,11px)}.board-footer span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium-zone{width:min(1510px,98%);height:clamp(78px,18dvh,164px);min-height:0;flex:0 0 auto;margin:0 auto;padding:clamp(2px,.5dvh,8px) 0 clamp(2px,.6dvh,8px);display:flex;flex-direction:column;gap:clamp(2px,.6dvh,6px)}
+.podium-rail{min-height:0;flex:1 1 auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,.7vw,15px)}.podium{height:100%;min-height:0!important;padding:clamp(3px,.8dvh,7px) clamp(4px,.9vw,10px);border-radius:8px}.podium-top{margin:0}.podium-name{font-size:clamp(10px,1.55vw,21px);line-height:1.1;max-width:85%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.podium-score{font-size:clamp(19px,4.2dvh,52px);line-height:1.05;margin:clamp(1px,.5dvh,5px) 1px}.podium-controls{top:7px;right:5px}
+.bottom-controls{height:clamp(24px,4.2dvh,36px);min-height:0;flex:0 0 auto;margin:0}.small-btn{padding:clamp(3px,.7dvh,7px) clamp(3px,.65vw,10px);font-size:clamp(7px,.85vw,10px);white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.modal-layer{padding:6px;max-height:var(--actual-vh,100dvh);overflow:hidden!important}.modal-shell{max-height:calc(var(--actual-vh,100dvh) - 12px);max-width:calc(100vw - 12px);min-width:0;overflow:hidden;flex-shrink:0}.modal-head{min-height:clamp(36px,6dvh,60px);padding:clamp(5px,1.5dvh,11px) clamp(8px,2vw,24px);flex:0 0 auto}.modal-head-title{font-size:clamp(9px,1.1vw,13px)}.modal-presentation{overflow:visible!important;min-height:0!important;padding:clamp(8px,2dvh,26px) clamp(8px,2vw,24px)}.question-area{min-height:0!important;flex:1 1 auto;padding:clamp(11px,3dvh,40px) clamp(11px,4vw,70px)}.question-text{font-size:clamp(15px,3.1vw,41px);line-height:1.18;overflow-wrap:anywhere}.answer-panel{padding:clamp(8px,2dvh,18px) clamp(9px,3vw,34px);flex:0 0 auto}.answer-text{overflow-wrap:anywhere}.question-bottom{padding:clamp(5px,1.5dvh,10px);flex:0 0 auto}.responders{flex:0 0 auto;padding:clamp(4px,.8dvh,8px);gap:clamp(4px,.7vw,8px)}.question-live-status{padding:clamp(3px,.7dvh,8px) 5px 0}.responder{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scoring-banner{flex:0 0 auto;min-height:0;padding:clamp(3px,1dvh,10px)}.scoring-rows{gap:clamp(3px,.5vw,7px)}.post-reveal-player{min-width:0;flex:1 1 0}.post-reveal-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btn{min-height:clamp(28px,5dvh,45px);padding:clamp(5px,1.1dvh,12px) clamp(7px,1.5vw,20px);font-size:clamp(9px,1vw,12px)}
+.final-view{flex:1 1 0;min-height:0!important;max-height:100%;width:min(1420px,98%);overflow:hidden;display:flex;flex-direction:column}.final-stage-header{margin:clamp(2px,.8dvh,13px) auto clamp(1px,.6dvh,8px);flex:0 0 auto}.final-stage-header p{font-size:clamp(23px,4.5dvh,55px);margin:0}.final-stage-header .crown-line{font-size:clamp(8px,.95vw,12px)}#final-main{min-height:0;min-width:0;flex:0 1 auto;transform-origin:top center}.final-hint{margin:2px auto clamp(3px,.7dvh,10px);font-size:clamp(9px,1vw,14px)}.final-topics{margin:0 auto clamp(3px,.7dvh,9px);gap:clamp(2px,.6dvh,8px)}.final-topic{min-height:clamp(25px,6dvh,56px);padding:clamp(3px,.9dvh,10px) clamp(6px,1.2vw,15px);font-size:clamp(10px,1.3vw,17px);line-height:1.05;overflow-wrap:anywhere}.final-topic .state{font-size:clamp(8px,1vw,11px)}.final-continue{margin:clamp(3px,.7dvh,9px) auto}.final-wager-list{gap:clamp(3px,.9dvh,8px);margin:6px auto}.wager-row{padding:clamp(4px,1dvh,11px) clamp(5px,1vw,15px)}.final-q-card{margin:4px auto;padding:clamp(8px,1.7dvh,20px)}.final-q-text{font-size:clamp(15px,3vw,35px);line-height:1.17;padding:clamp(9px,2dvh,20px) 4px;overflow-wrap:anywhere}.final-answer{padding:clamp(5px,1dvh,12px)}.final-judgment{margin:5px auto;gap:5px}.judge-card{padding:clamp(5px,1dvh,10px)}.result-wrap{padding:clamp(8px,2dvh,20px)}.result-name{font-size:clamp(27px,7vw,85px);overflow-wrap:anywhere}
+.intro{height:var(--actual-vh,100dvh);max-height:var(--actual-vh,100dvh)}.intro-content{padding:clamp(6px,1.7dvh,20px) clamp(8px,2vw,24px);max-height:100%;overflow:hidden}.intro-eyebrow{margin-bottom:clamp(4px,2dvh,20px);font-size:clamp(7px,1vw,11px)}.show-logo--huge{width:clamp(126px,27dvh,360px)}.show-logo--huge span{font-size:clamp(20px,4.3dvh,65px)}.intro-separator{margin-top:clamp(3px,1.1dvh,15px);font-size:clamp(11px,2dvh,18px)}.intro h1{font-size:clamp(20px,4.8dvh,53px);margin:clamp(3px,1dvh,10px) 0}.intro-tagline{font-size:clamp(9px,1.2vw,14px);margin:clamp(2px,.8dvh,8px) 0 clamp(3px,1.4dvh,13px)}.intro-players{width:min(630px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(3px,.9vw,12px);margin:0 auto clamp(3px,1.2dvh,10px)}.intro-player-field{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;text-align:left}.intro-player-field span{font-size:clamp(8px,.9vw,10px);color:#abcef3;letter-spacing:.1em;font-weight:900}.intro-player-field input{width:100%;min-width:0;height:clamp(26px,5dvh,43px);border:1px solid #6cc4ec;border-radius:4px;background:#082a62d9;color:#ffe8a6;text-align:center;padding:3px 5px;font-weight:900;font-size:clamp(11px,1.35vw,16px)}.intro-player-field input:focus{border-color:#ffe19c;outline:1px solid #ffe19c}.intro-error{min-height:0;font-size:11px;color:#ffabb2}.intro-start{margin-top:clamp(1px,.4dvh,4px)}.intro-continue{margin-top:clamp(4px,1dvh,9px)}.intro-hint{margin:clamp(4px,1dvh,10px) 0 0;font-size:clamp(8px,.9vw,10px)}
+.help-pages{max-width:780px;margin:0 auto;min-width:0}.help-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:2px auto 10px}.help-tab{background:#0b2857;color:#b8d7f0;border:1px solid #5b9abf;border-radius:5px;padding:8px 4px;font-weight:900;font-size:clamp(8px,1vw,11px);overflow-wrap:anywhere}.help-tab.active{background:#e8c984;color:#082651}.help-page-body{padding:clamp(5px,1dvh,13px);border-radius:7px;background:#08204ac9;text-align:left;font-size:clamp(11px,1.2vw,16px);line-height:1.4}.help-page-body p{margin:5px 0 10px}
+@media (max-width:800px){.topbar{height:clamp(63px,12dvh,80px);grid-template-columns:1fr auto;grid-template-rows:minmax(20px,1fr) minmax(20px,1fr);padding:3px 6px;gap:0}.round-nav{grid-row:2;grid-column:1/-1;flex-wrap:nowrap;gap:1px;order:3}.round-tab{min-height:0;padding:2px 6px;font-size:clamp(8px,1.25vw,10px)}.top-actions{grid-column:2;grid-row:1;gap:2px}.icon-btn{height:clamp(23px,4dvh,30px);min-width:clamp(22px,5vw,31px);font-size:clamp(13px,3vw,19px)}.round-time-number{font-size:clamp(14px,3.5dvh,22px)}.subhead{height:clamp(27px,5dvh,43px)}.round-label{font-size:clamp(13px,2.4vw,19px);line-height:1.1}.game-board{grid-template-columns:minmax(0,2.16fr) repeat(5,minmax(0,1fr))}.board-topic{font-size:clamp(8px,1.9vw,13px)}.board-value{font-size:clamp(15px,4.5vw,32px)}.podium-zone{height:clamp(72px,17dvh,125px)}.podium-controls{display:none}.podium-name{font-size:clamp(10px,1.8vw,14px)}.podium-score{font-size:clamp(19px,3.6dvh,34px)}.round-time{padding-right:3px}.board-footer span:nth-child(2){display:none}.final-topics{grid-template-columns:repeat(2,minmax(0,1fr))}.final-topic:nth-child(7){grid-column:1/-1}.final-judgment{grid-template-columns:repeat(3,minmax(0,1fr))}.question-text{font-size:clamp(15px,3.8vw,28px)}.modal-presentation{padding:clamp(6px,1dvh,14px)}.special-title{font-size:clamp(27px,5vw,48px)}.special-icon{height:clamp(50px,12dvh,100px)}.auction-heading{font-size:clamp(24px,5vw,47px)}.auction-topline>div{min-width:90px;padding:5px 8px}.auction-topline strong{font-size:clamp(17px,3vw,30px)}.auction-players{gap:4px;margin:5px auto}.auction-player{padding:5px 2px}.auction-current{margin:5px auto;padding:6px}.auction-current strong{font-size:clamp(14px,2.5vw,22px)}.auction-stake{margin:6px auto}.special-actions{margin:7px 0}.auction-rules{margin:6px auto}.auction-log{margin:4px auto 0}.special-desc{font-size:clamp(10px,1.5vw,15px)}.choice-grid{gap:5px}.choice{padding:7px 3px}}
+@media (max-width:500px){.intro-tagline{max-width:100%}.round-tab{font-size:clamp(7px,2.25vw,9px);padding:2px 3px}.topbar{height:clamp(57px,12dvh,72px)}.brand-caption{display:none}.board-topic{padding:1px 2px;border-left-width:2px;font-size:clamp(8px,2.5vw,11px)}.board-value{font-size:clamp(16px,5.1vw,24px)}.board-footer{font-size:8px}.podium-zone{height:clamp(68px,16dvh,96px)}.podium-name{font-size:clamp(9px,2.5vw,12px)}.podium-score{font-size:clamp(18px,4.3dvh,28px)}.podium-key{display:none}.small-btn{font-size:clamp(7px,2vw,9px);letter-spacing:0}.final-topics{grid-template-columns:1fr}.final-topic{min-height:clamp(24px,4.5dvh,32px);font-size:clamp(9px,2.6vw,12px);padding:3px 7px}.final-topic:nth-child(7){grid-column:auto}.final-hint{font-size:clamp(10px,2.5vw,12px)}.final-judgment{grid-template-columns:repeat(3,minmax(0,1fr))}.judge-buttons{flex-direction:column}.judge-card{padding:3px}.judge-name{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.judge-bet{font-size:9px}.question-area{padding:clamp(7px,2dvh,18px) 9px}.question-text{font-size:clamp(15px,4.6vw,21px)}.question-bottom{padding:4px}.modal-head{min-height:37px}.responder{padding:5px 2px;font-size:clamp(9px,2.6vw,12px)}.post-reveal-player{padding:4px 3px}.post-reveal-name{font-size:10px}.post-reveal-actions .score-action{font-size:10px;min-width:0}.scoring-banner-title{font-size:10px}.scoring-rows{flex-wrap:wrap}.special-desc{font-size:11px}.auction-player strong{font-size:10px}.auction-player span,.auction-player small{font-size:9px}.auction-rules{font-size:9px}.auction-log span{font-size:8px;padding:3px 5px}.auction-current{padding:4px}.auction-topline{gap:5px;margin:3px auto}.auction-topline>div{min-width:90px}.auction-topline strong{font-size:18px}.auction-stake input{width:90px;font-size:20px;padding:7px}.auction-control{margin:4px auto}.help-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-eyebrow{letter-spacing:.12em}}
+@media (max-height:570px){.topbar{height:clamp(42px,11dvh,59px)}.subhead{height:clamp(22px,5dvh,31px)}.podium-zone{height:clamp(60px,17dvh,89px)}.board-footer{height:10px;margin:1px}.small-btn{padding:3px}.intro-eyebrow{margin-bottom:2px}.intro-tagline{margin:2px 0 4px}.intro-separator{margin-top:2px}.intro-players{margin:0 auto 2px}.intro-hint{margin-top:3px}.intro-player-field input{height:clamp(23px,5dvh,29px)}.btn{min-height:28px}.modal-head{min-height:32px}.question-area{padding:7px 10px}.question-live-status{padding:2px 4px 0}.scoring-banner{padding:2px}.answer-panel{padding:5px}.responders{padding:3px}.modal-presentation{padding:4px 8px}.special-pretitle{font-size:10px}.special-note{font-size:9px;margin:4px auto}.final-stage-header{margin:1px auto}.final-hint{margin:1px auto 3px}.final-topics{gap:2px;margin-bottom:3px}.final-topic{min-height:23px;padding:2px 6px}.final-continue{margin:3px auto}.final-q-card{padding:7px;margin:3px auto}.final-q-text{padding:7px 3px}}
+@media (max-height:390px){.topbar{height:39px}.subhead{height:21px}.podium-zone{height:57px}.intro h1{margin:2px}.intro-player-field input{height:22px}.intro-tagline{margin:1px}.intro-hint{display:none}.round-label{font-size:clamp(11px,2vw,15px)}.board-value{font-size:clamp(14px,3.5vw,27px)}.board-topic{font-size:clamp(8px,1.7vw,10px)}}
+
 </style>
 </head>
 <body>
@@ -72,7 +99,11 @@
         <div class="intro-separator" aria-hidden="true"><i></i><b>✦</b><i></i></div>
         <h1>НОВОГОДНИЙ <strong>ВЫПУСК</strong></h1>
         <p class="intro-tagline">Три игрока. Девяносто вопросов. Только один победитель.</p>
-        <div class="intro-players"><span>ЕКАТЕРИНА</span><span>ТАТЬЯНА</span><span>АНДРЕЙ</span></div>
+        <div class="intro-players" id="intro-players">
+          <label class="intro-player-field"><span>ИГРОК 1</span><input id="intro-name-0" type="text" autocomplete="off" maxlength="18" spellcheck="false" value="Екатерина" aria-label="Имя первого игрока"></label>
+          <label class="intro-player-field"><span>ИГРОК 2</span><input id="intro-name-1" type="text" autocomplete="off" maxlength="18" spellcheck="false" value="Татьяна" aria-label="Имя второго игрока"></label>
+          <label class="intro-player-field"><span>ИГРОК 3</span><input id="intro-name-2" type="text" autocomplete="off" maxlength="18" spellcheck="false" value="Андрей" aria-label="Имя третьего игрока"></label>
+        </div><div class="intro-error" id="intro-error" role="alert" aria-live="polite"></div>
         <button class="btn btn-primary intro-start" id="btn-start" type="button">НАЧАТЬ ИГРУ <span aria-hidden="true">⟶</span></button>
         <button class="btn btn-ghost intro-continue" id="btn-continue" type="button" hidden>ПРОДОЛЖИТЬ СОХРАНЁННУЮ ИГРУ</button>
         <p class="intro-hint">Звуковое сопровождение включается по нажатию кнопки</p>
@@ -115,7 +146,7 @@
         </div>
         <div class="board-footer">
           <span><i class="footer-dot"></i> Выберите стоимость вопроса</span>
-          <span><kbd>1</kbd> Екатерина <kbd>2</kbd> Татьяна <kbd>3</kbd> Андрей — кнопки ответа</span>
+          <span id="board-footer-keys"><kbd>1</kbd> Екатерина <kbd>2</kbd> Татьяна <kbd>3</kbd> Андрей — кнопки ответа</span>
         </div>
       </section>
 
@@ -152,10 +183,10 @@
 <script>
 (() => {
   'use strict';
-  const PLAYERS = ['Екатерина','Татьяна','Андрей'];
+  let PLAYERS = ['Екатерина','Татьяна','Андрей'];
   const ROUNDS = ['С НАСТУПАЮЩИМ!','ПРАЗДНИК ВЫХОДИТ ИЗ-ПОД КОНТРОЛЯ','ПОСЛЕ ТРЕТЬЕГО БОКАЛА'];
   const STORE_KEY = 'svoya-new-year-v13-three-players-2026-v1';
-  const ROUND_DEFAULT=12*60, QUESTION_DEFAULT=25;
+  const ROUND_DEFAULT=12*60;
   const $ = (id) => document.getElementById(id);
   const el = (s, root=document) => root.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -171,10 +202,10 @@
   let tickAt = performance.now(), saveAccumulator=0, toastTask=null, audioCtx=null, audioEnabled=true, rafReady=false;
 
   function makeFresh(){return {
-    version:'13.0-site-1', scores:[0,0,0], used:[], round:0,
+    version:'13.0-site-1',players:PLAYERS.slice(), scores:[0,0,0], used:[], round:0,
     roundRemaining:[ROUND_DEFAULT,ROUND_DEFAULT,ROUND_DEFAULT], roundRunning:false,
     question:null, pickedBy:1, paused:false, sound:true, volume:.50,
-    roundDefault:ROUND_DEFAULT, qDefault:QUESTION_DEFAULT,
+    roundDefault:ROUND_DEFAULT,
     history:[],
     final:{phase:'select',eliminated:[],topic:null,bets:[0,0,0],verdicts:[null,null,null],remaining:60,running:false,started:false,winner:[]}
   }}
@@ -184,12 +215,13 @@
   function readSave(){try{
     const parsed=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
     if(!parsed || parsed.version!=='13.0-site-1' || !Array.isArray(parsed.scores) || parsed.scores.length!==3)return null;
+    parsed.players = Array.isArray(parsed.players)&&parsed.players.length===3&&parsed.players.every(n=>typeof n==='string'&&n.trim())?parsed.players.slice(0,3):['Екатерина','Татьяна','Андрей'];
     parsed.question = parsed.question || null;
     parsed.history = Array.isArray(parsed.history) ? parsed.history.slice(-25):[];
     parsed.used = Array.isArray(parsed.used) ? parsed.used : [];
     parsed.roundRunning=false;
     parsed.paused=false;
-    if(parsed.question) parsed.question.running=false;
+    if(parsed.question) { delete parsed.question.running; delete parsed.question.remaining; delete parsed.question.started; delete parsed.question.timeout; }
     if(parsed.final) parsed.final.running=false;
     return parsed;
   }catch{return null}}
@@ -244,9 +276,21 @@
     }
   }
   function setSound(on){state.sound=!!on;audioEnabled=!!on;$('btn-mute').textContent=on?'♪':'♪̸';$('btn-mute').classList.toggle('muted',!on);$('btn-mute').title=on?'Выключить звук':'Включить звук';save();if(on)sound('select')}
+  function readPlayerNames(){
+    const names=[0,1,2].map(i=>$('intro-name-'+i).value.trim().replace(/\s+/g,' '));
+    const error=$('intro-error');
+    if(names.some(n=>!n)){error.textContent='У каждого игрока должно быть имя.';return null;}
+    if(names.some(n=>n.length>18)){error.textContent='Имя — не более 18 символов.';return null;}
+    if(new Set(names.map(n=>n.toLocaleLowerCase('ru-RU'))).size!==3){error.textContent='Имена игроков должны различаться.';return null;}
+    error.textContent='';return names;
+  }
   function beginGame(continueSaved){
-    if(continueSaved && stored){state=stored;state.roundRunning=false;if(state.question)state.question.running=false;if(state.final)state.final.running=false;}
-    else{if(stored && !window.confirm('Начать заново? Сохранённые результаты будут сброшены.'))return;state=makeFresh();stored=null;}
+    if(continueSaved && stored){state=stored;PLAYERS=state.players.slice();state.roundRunning=false;if(state.final)state.final.running=false;}
+    else{
+      const names=readPlayerNames();if(!names)return;
+      if(stored && !window.confirm('Начать заново? Сохранённые результаты будут сброшены.'))return;
+      PLAYERS=names;state=makeFresh();stored=null;
+    }
     ensureAudio();
     $('btn-continue').disabled=true;$('btn-start').disabled=true;
     if(continueSaved){showGame();toast('Игра восстановлена. Таймеры остановлены — запустите их вручную.');}
@@ -257,6 +301,7 @@
     save();render();if(state.round===3 && state.final.phase==='result')sound('victory');
   }
   $('btn-start').addEventListener('click',()=>beginGame(false));
+  for(const nameInput of document.querySelectorAll('#intro-players input'))nameInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();beginGame(false)}});
   $('btn-continue').addEventListener('click',()=>beginGame(true));
   function pushScoreHistory(){
     const item={scores:state.scores.slice(),pickedBy:state.pickedBy,
@@ -280,6 +325,7 @@
     if(state.round<3){$('board-view').hidden=false;$('final-view').hidden=true;renderBoard()}
     else{$('board-view').hidden=true;$('final-view').hidden=false;renderFinal()}
     renderQuestion();updateClockDisplays();$('btn-undo').disabled=!state.history.length;
+    requestAnimationFrame(fitViewportUI);
     $('btn-pause').title=state.paused?'Продолжить (P)':'Пауза (P)';
     $('pause-icon').textContent=state.paused?'▶':'Ⅱ';$('pause-layer').hidden=!state.paused;
     $('btn-mute').textContent=state.sound?'♪':'♪̸';$('btn-mute').classList.toggle('muted',!state.sound);
@@ -290,6 +336,7 @@
     const complete=state.round<3?qs.filter(q=>q.round===state.round && state.used.includes(q.id)).length:0;
     $('progress-label').textContent=state.round<3?`${complete} / 30 ВОПРОСОВ`:'ПОСЛЕДНИЙ ТОСТ';
     $('active-turn').textContent=state.round<3?`ВЫБИРАЕТ ${PLAYERS[state.pickedBy].toUpperCase()}`:'ФИНАЛЬНЫЕ СТАВКИ';
+    $('board-footer-keys').innerHTML=PLAYERS.map((name,i)=>`<kbd>${i+1}</kbd> ${esc(name)}`).join(' · ')+' — кнопки ответа';
     $('btn-next-round').textContent=state.round<3?(state.round===2?'ПЕРЕЙТИ К ФИНАЛУ →':'СЛЕДУЮЩИЙ РАУНД →'):'ИТОГИ ИГРЫ';
     $('btn-next-round').disabled=state.round===3;
   }
@@ -311,8 +358,8 @@
   function renderPodiums(){
     $('podiums').innerHTML=PLAYERS.map((name,i)=>{
       const locked=state.question && state.question.buzzer===i;
-      return `<div class="podium ${state.pickedBy===i && state.round<3?'chosen':''} ${locked?'buzzing':''}" data-podium="${i}" role="group" aria-label="${name}, ${state.scores[i]} очков">
-       <div class="podium-top"><div class="podium-name">${name.toUpperCase()}</div><span class="podium-key">${i+1}</span></div>
+      return `<div class="podium ${state.pickedBy===i && state.round<3?'chosen':''} ${locked?'buzzing':''}" data-podium="${i}" role="group" aria-label="${esc(name)}, ${state.scores[i]} очков">
+       <div class="podium-top"><div class="podium-name">${esc(name.toUpperCase())}</div><span class="podium-key">${i+1}</span></div>
        <div class="podium-score ${state.scores[i]<0?'negative':''}">${formatScore(state.scores[i])}</div>
        <div class="podium-controls"><button class="podium-adjust" data-adj="${i},-100" title="Снять 100 очков">−</button><button class="podium-adjust" data-adj="${i},100" title="Добавить 100 очков">+</button></div>
       </div>`;
@@ -336,8 +383,7 @@
     const q=lookup.get(id);if(!q || q.round!==state.round)return;
     state.question={id,phase:q.type==='cat'?'cat':q.type==='auction'?'auction':'live',
       picker:state.pickedBy,assigned:null,auctionPlayer:null,auctionStake:q.points,
-      buzzer:null,attempted:[],correctPlayer:null,started:false,running:false,
-      remaining:state.qDefault,showAnswer:false,timeout:false};
+      buzzer:null,attempted:[],correctPlayer:null,showAnswer:false};
     if(state.roundRemaining[state.round]>0)state.roundRunning=true;
     sound(q.type==='cat'?'cat':q.type==='auction'?'auction':'select');
     save();render();
@@ -346,7 +392,7 @@
   function finishSetupCat(target){
     if(!state.question || state.question.phase!=='cat')return;
     if(target===state.question.picker)return toast('Кота нужно передать одному из соперников');
-    state.question.assigned=target;state.question.buzzer=target;state.question.phase='live';state.question.remaining=state.qDefault;
+    state.question.assigned=target;state.question.buzzer=target;state.question.phase='live';
     sound('reveal');save();render();toast(`Отвечает ${PLAYERS[target]}`)
   }
   function finishSetupAuction(player,stake){
@@ -358,11 +404,6 @@
     state.question.auctionPlayer=player;state.question.auctionStake=n;state.question.buzzer=player;state.question.phase='live';
     sound('reveal');save();render();toast(`Аукцион: ${PLAYERS[player]}, ставка ${n}`);
   }
-  function questionStartTimer(){if(!state.question || state.question.phase!=='live' || state.paused)return;
-    if(state.question.remaining<=0){state.question.remaining=state.qDefault;state.question.timeout=false}
-    state.question.started=true;state.question.running=!state.question.running;
-    tickAt=performance.now();save();render();
-  }
   function buzz(player){
     const q=state.question;
     if(!q||q.phase!=='live'||state.paused)return;
@@ -370,7 +411,7 @@
     if(q.attempted.includes(player))return;
     if(data.type!=='normal' && q.assigned!==player && q.auctionPlayer!==player)return;
     if(q.buzzer!==null && q.buzzer!==player)return;
-    q.buzzer=player;q.running=false;
+    q.buzzer=player;
     sound('buzz');save();render();
   }
   function scoreQuestion(player,correct){
@@ -383,16 +424,16 @@
     state.scores[player]+=correct?amount:-amount;
     q.attempted.push(player);q.buzzer=null;
     if(correct){
-      q.correctPlayer=player;q.showAnswer=true;q.phase='answer';q.running=false;state.pickedBy=player;sound('correct');
+      q.correctPlayer=player;q.showAnswer=true;q.phase='answer';state.pickedBy=player;sound('correct');
     }else{
       sound('wrong');
-      if(special || q.attempted.length>=3 || q.showAnswer){q.showAnswer=true;q.phase='answer';q.running=false}
-      else{q.running=q.started && q.remaining>0;}
+      if(special || q.attempted.length>=3 || q.showAnswer){q.showAnswer=true;q.phase='answer'}
+      
     }
     save();render();toast(`${PLAYERS[player]} ${correct?'+':'−'}${amount}`);
   }
   function revealAnswer(){if(!state.question || state.paused)return;
-    state.question.showAnswer=true;state.question.phase='answer';state.question.running=false;sound('reveal');save();render();}
+    state.question.showAnswer=true;state.question.phase='answer';sound('reveal');save();render();}
   function skipQuestion(){revealAnswer()}
   function closeQuestion(){
     if(!state.question)return;
@@ -418,14 +459,6 @@
     if(session.phase==='auction')return renderSpecialAuction();
     const q=lookup.get(session.id), amount=questionValue();
     const assigned=q.type==='cat'?session.assigned:q.type==='auction'?session.auctionPlayer:null;
-    const left= Math.max(0,Math.ceil(session.remaining));
-    const pct=Math.max(0,Math.min(100,session.remaining/state.qDefault*100));
-    let leftContent='';
-    if(!session.started)leftContent='ТАЙМЕР ГОТОВ';
-    else if(session.buzzer!==null)leftContent='ИГРОК ОТВЕЧАЕТ';
-    else if(session.timeout)leftContent='ВРЕМЯ ИСТЕКЛО';
-    else if(session.running)leftContent='ИДЁТ ОТСЧЁТ';
-    else leftContent='ОТСЧЁТ ОСТАНОВЛЕН';
     const allowed=assigned===null?[0,1,2]:[assigned];
     let responderHTML='';
     if(session.phase==='live' && !session.showAnswer){
@@ -447,21 +480,19 @@
       <div class="modal-head"><div><div class="modal-head-title">${esc(q.themeName)} · ${amount} ОЧКОВ</div><div class="modal-head-sub">${q.type==='cat'?'КОТ В МЕШКЕ':q.type==='auction'?'ВОПРОС-АУКЦИОН':'ВОПРОС'} ${assigned!==null?' · ОТВЕЧАЕТ '+esc(PLAYERS[assigned]).toUpperCase():''}</div></div><button class="modal-close" id="close-question" type="button" title="Вернуть вопрос на табло, если очки ещё не менялись">${session.attempted.length?'● В ИГРЕ':'✕ НАЗАД'}</button></div>
       <div class="question-area"><div class="question-text">${esc(q.q)}</div></div>
       <div class="answer-panel ${session.showAnswer?'':'is-hidden'}"><div class="answer-heading">ПРАВИЛЬНЫЙ ОТВЕТ</div><div class="answer-text">${esc(q.a)}</div></div>
-      <div class="question-bottom"><div class="question-timer"><div class="timer-ring ${session.remaining<=7?'critical':''}" id="question-timer-ring" style="--angle:${pct}%"><span id="question-seconds">${left}</span></div><div><div class="timer-description">ВРЕМЯ НА ОТВЕТ</div><div class="timer-current-state" id="question-timer-state">${leftContent}</div></div></div>
-      <div class="question-actions">
-        ${session.phase==='live'?`<button class="btn btn-ghost" id="btn-question-clock">${session.running?'Ⅱ ПАУЗА ТАЙМЕРА':session.started?'▶ ПРОДОЛЖИТЬ ОТСЧЁТ':'▶ НАЧАТЬ ОТСЧЁТ'}</button><button class="btn btn-secondary" id="btn-reveal-answer">ПОКАЗАТЬ ОТВЕТ</button>`:
+      <div class="question-bottom">      <div class="question-actions">
+        ${session.phase==='live'?`<button class="btn btn-secondary" id="btn-reveal-answer">ПОКАЗАТЬ ОТВЕТ</button>`:
         `<button class="btn btn-ghost" id="btn-undo-modal" ${state.history.length && state.history[state.history.length-1].question?.id===session.id?'':'disabled'}>↶ ОТМЕНИТЬ НАЧИСЛЕНИЕ</button><button class="btn btn-primary" id="btn-complete-question">ЗАВЕРШИТЬ ВОПРОС →</button>`}
       </div></div>
       ${responderHTML}${scoringHTML}
     </div>`;
     const button=$('close-question');if(button)button.addEventListener('click',cancelQuestion);
-    const start=$('btn-question-clock');if(start)start.addEventListener('click',questionStartTimer);
     const reveal=$('btn-reveal-answer');if(reveal)reveal.addEventListener('click',revealAnswer);
     const close=$('btn-complete-question');if(close)close.addEventListener('click',closeQuestion);
     const modalUndo=$('btn-undo-modal');if(modalUndo)modalUndo.addEventListener('click',undoScore);
     for(const b of $modal.querySelectorAll('[data-buzz]'))b.addEventListener('click',()=>buzz(Number(b.dataset.buzz)));
     for(const b of $modal.querySelectorAll('[data-score]'))b.addEventListener('click',()=>{const [p,right]=b.dataset.score.split(',');scoreQuestion(Number(p),right==='yes')});
-    if($('btn-unbuzz'))$('btn-unbuzz').addEventListener('click',()=>{session.buzzer=null;session.running=session.started&&session.remaining>0;save();render()});
+    if($('btn-unbuzz'))$('btn-unbuzz').addEventListener('click',()=>{session.buzzer=null;save();render()});
   }
   function renderSpecialCat(){
     const s=state.question,q=lookup.get(s.id);
@@ -476,35 +507,90 @@
     $('special-back').addEventListener('click',cancelQuestion);
     for(const b of $modal.querySelectorAll('[data-cat-target]'))b.addEventListener('click',()=>finishSetupCat(Number(b.dataset.catTarget)));
   }
-  function renderSpecialAuction(){
+  function auctionInitialize(){
     const s=state.question,q=lookup.get(s.id);
-    $modal.innerHTML=`<div class="modal-shell" role="dialog" aria-modal="true" aria-label="Аукцион">
-     <div class="modal-head"><div><div class="modal-head-title">СПЕЦИАЛЬНЫЙ ВОПРОС</div><div class="modal-head-sub">НАЧАЛЬНАЯ ЦЕНА · ${q.points} ОЧКОВ</div></div><button class="modal-close" id="special-back">✕ НАЗАД</button></div>
-     <div class="modal-presentation"><div class="special-pretitle">СТАВКИ ПРИНЯТЫ</div>${auctionSVG()}<div class="special-title">АУКЦИОН</div>
-     <p class="special-desc">Проведите торги голосом. После торгов выберите победителя и укажите <strong>его окончательную ставку</strong>. Вопрос увидит только он.</p>
-     <div class="special-pretitle">ПОБЕДИТЕЛЬ ТОРГОВ</div><div class="choice-grid">${PLAYERS.map((p,i)=>`<button class="choice ${s.auctionPlayer===i?'active':''}" data-auction-player="${i}"><span class="choice-name">${esc(p.toUpperCase())}</span><span class="choice-score">${formatScore(state.scores[i])} ОЧКОВ</span></button>`).join('')}</div>
-     <div class="special-pretitle">СТАВКА (НЕ МЕНЬШЕ ${q.points})</div>
-     <div class="auction-stake"><button class="btn btn-ghost" id="stake-minus">−100</button><input id="auction-stake-input" type="number" min="${q.points}" step="100" value="${s.auctionStake||q.points}" inputmode="numeric" aria-label="Ставка аукциона"><button class="btn btn-ghost" id="stake-plus">+100</button></div>
-     <div class="special-actions"><button class="btn btn-ghost" id="stake-face">НОМИНАЛ</button><button class="btn btn-ghost" id="stake-all">ВА-БАНК</button><button class="btn btn-primary" id="stake-confirm">ОТКРЫТЬ ВОПРОС →</button></div>
-     <p class="special-note">Максимум — текущий положительный счёт игрока, но минимум равен стоимости ячейки. При нулевом балансе допускается номинальная ставка для домашнего формата.</p>
-     <div id="auction-error" class="inline-error" role="status"></div>
-     </div></div>`;
+    if(s.bidding) return s.bidding;
+    // The opening bid is compulsory, even if the opening player's balance is <=0.
+    const order=[s.picker,...[0,1,2].filter(i=>i!==s.picker).sort((a,b)=>state.scores[a]-state.scores[b]||a-b)];
+    s.bidding={order,leader:s.picker,bid:q.points,allIn:state.scores[s.picker]===q.points,
+      passed:[false,false,false],turn:null,finished:false,
+      history:[{player:s.picker,amount:q.points,opening:true}]};
+    auctionAdvance(s.picker);save();return s.bidding;
+  }
+  function auctionCanRaise(b,who){
+    if(b.passed[who]||b.leader===who)return false;
+    const coins=state.scores[who];
+    if(coins<=b.bid||coins<lookup.get(state.question.id).points)return false;
+    if(b.allIn)return coins>b.bid; // only higher all-in can beat all-in
+    return Math.floor(coins/100)*100>=b.bid+100 || coins>b.bid;
+  }
+  function auctionAdvance(after){
+    const b=state.question.bidding;
+    const from=b.order.indexOf(after);
+    b.turn=null;
+    for(let n=1;n<=3;n++){
+      const p=b.order[(from+n)%3];
+      if(p===b.leader||b.passed[p])continue;
+      if(!auctionCanRaise(b,p)){b.passed[p]=true;continue;}
+      b.turn=p;break;
+    }
+    b.finished=b.turn===null;
+  }
+  function auctionPass(){
+    const b=auctionInitialize();if(b.finished)return;
+    const person=b.turn;
+    b.passed[person]=true;b.history.push({player:person,pass:true});
+    auctionAdvance(person);sound('select');save();render();
+  }
+  function auctionOffer(value,allIn){
+    const b=auctionInitialize(),q=lookup.get(state.question.id);
+    if(b.finished)return;
+    const who=b.turn, wallet=state.scores[who];
+    const amount=allIn?wallet:Number(value);
+    const error=$('auction-error');
+    if(!Number.isInteger(amount)||amount<=b.bid||amount<q.points||amount>wallet){error.textContent='Ставка должна превышать текущую, быть не меньше номинала и не превышать счёт.';return;}
+    const actualAllIn=amount===wallet;
+    if(b.allIn&&!actualAllIn){error.textContent='После ва-банка разрешён только больший ва-банк.';return;}
+    if(!actualAllIn&&(amount%100!==0||amount<b.bid+100)){
+      error.textContent='Обычная ставка повышается минимум на 100 очков и должна быть кратна 100.';return;
+    }
+    b.leader=who;b.bid=amount;b.allIn=actualAllIn;
+    b.history.push({player:who,amount,allIn:actualAllIn});
+    auctionAdvance(who);sound('auction');save();render();
+  }
+  function renderSpecialAuction(){
+    const s=state.question,q=lookup.get(s.id),b=auctionInitialize();
+    const current=b.turn,minimum=Math.max(q.points,b.bid+100);
+    const wallet=current===null?0:state.scores[current];
+    const normalMinimum=Math.ceil(minimum/100)*100;
+    const possibleNormal=!b.allIn && current!==null && normalMinimum<=wallet;
+    const canAllIn=current!==null && wallet>b.bid && wallet>=q.points;
+    const rule='Первую ставку — номинал — делает открывший вопрос, даже без очков. Дальше: повышайте в пределах счёта или пасуйте. Обычные ставки кратны 100. Ва-банк перебивается только большим ва-банком.';
+    const status=b.finished?
+      '<div class="auction-current"><span>ТОРГИ ЗАВЕРШЕНЫ</span><strong>'+esc(PLAYERS[b.leader].toUpperCase())+'</strong><em>'+formatScore(b.bid)+' очков'+(b.allIn?' · ВА-БАНК':'')+'</em></div>':
+      '<div class="auction-current"><span>СЛОВО ИГРОКУ</span><strong>'+esc(PLAYERS[current].toUpperCase())+'</strong><em>На счёте: '+formatScore(wallet)+' очков</em></div>';
+    $modal.innerHTML=`<div class="modal-shell" role="dialog" aria-modal="true" aria-label="Вопрос-аукцион">
+       <div class="modal-head"><div><div class="modal-head-title">ВОПРОС-АУКЦИОН</div><div class="modal-head-sub">НОМИНАЛ: ${q.points} ОЧКОВ</div></div><button class="modal-close" id="special-back">✕ НАЗАД</button></div>
+       <div class="modal-presentation auction-presentation"><div class="special-pretitle">ТОРГИ МЕЖДУ ТРЕМЯ ИГРОКАМИ</div>
+         <div class="special-title auction-heading">АУКЦИОН</div>
+         <div class="auction-topline"><div><span>ТЕКУЩАЯ СТАВКА</span><strong>${formatScore(b.bid)}</strong><small>${b.allIn?'ВА-БАНК':'ОЧКОВ'}</small></div><div><span>ЛИДИРУЕТ</span><strong>${esc(PLAYERS[b.leader])}</strong></div></div>
+         <div class="auction-players">${PLAYERS.map((name,i)=>`<div class="auction-player ${b.leader===i?'winning':''} ${b.passed[i]?'passed':''}"><strong>${esc(name)}</strong><span>${formatScore(state.scores[i])} очков</span><small>${b.leader===i?'● ЛИДЕР':b.passed[i]?'ПАС / НЕ ХВАТАЕТ ОЧКОВ':b.turn===i?'ВАШ ХОД':'ОЖИДАЕТ'}</small></div>`).join('')}</div>
+         ${status}
+         ${!b.finished?`<div class="auction-control"><div class="special-pretitle">${b.allIn?'ТОЛЬКО БОЛЬШИЙ ВА-БАНК':'ПОВЫСИТЬ СТАВКУ ИЛИ ПАС'}</div><div class="auction-stake">${possibleNormal?`<button class="btn btn-ghost" id="stake-minus">−100</button><input id="auction-stake-input" type="number" min="${normalMinimum}" max="${wallet}" step="100" value="${normalMinimum}"><button class="btn btn-ghost" id="stake-plus">+100</button>`:'<span class="auction-only-allin">Обычная ставка недоступна</span>'}</div><div class="special-actions"><button class="btn btn-primary" id="stake-place" ${possibleNormal?'':'disabled'}>ПОВЫСИТЬ</button><button class="btn btn-secondary" id="stake-all" ${canAllIn?'':'disabled'}>ВА-БАНК (${formatScore(wallet)})</button><button class="btn btn-ghost" id="stake-pass">ПАС</button></div></div>`:`<div class="special-actions"><button class="btn btn-primary" id="stake-confirm">ОТКРЫТЬ ВОПРОС ЗА ${formatScore(b.bid)} →</button></div>`}
+         <p class="special-note auction-rules">${rule}</p>
+         <div class="auction-log">${b.history.map(x=>'<span>'+esc(PLAYERS[x.player])+': '+(x.pass?'пас':formatScore(x.amount)+(x.opening?' (открытие)':x.allIn?' (ва-банк)':''))+'</span>').join('')}</div>
+         <div id="auction-error" class="inline-error" role="status"></div>
+       </div></div>`;
     $('special-back').addEventListener('click',cancelQuestion);
-    for(const b of $modal.querySelectorAll('[data-auction-player]'))b.addEventListener('click',()=>{
-      s.auctionPlayer=Number(b.dataset.auctionPlayer);s.auctionStake=q.points;save();render();
-    });
-    $('stake-minus').addEventListener('click',()=>{const e=$('auction-stake-input');e.value=Math.max(q.points,cleanPoints(e.value)-100);s.auctionStake=cleanPoints(e.value);save()});
-    $('stake-plus').addEventListener('click',()=>{const e=$('auction-stake-input');e.value=Math.max(q.points,cleanPoints(e.value)+100);s.auctionStake=cleanPoints(e.value);save()});
-    $('stake-face').addEventListener('click',()=>{const e=$('auction-stake-input');e.value=q.points;s.auctionStake=q.points;save()});
-    $('stake-all').addEventListener('click',()=>{
-      if(s.auctionPlayer===null){$('auction-error').textContent='Сначала выберите игрока';return}
-      const all=Math.max(q.points,state.scores[s.auctionPlayer]);$('auction-stake-input').value=all;s.auctionStake=all;save();
-    });
-    $('auction-stake-input').addEventListener('change',()=>{s.auctionStake=cleanPoints($('auction-stake-input').value);save()});
-    $('stake-confirm').addEventListener('click',()=>{
-      if(s.auctionPlayer===null){$('auction-error').textContent='Сначала выберите победителя торгов';return}
-      finishSetupAuction(s.auctionPlayer,Number($('auction-stake-input').value));
-    });
+    if(b.finished){$('stake-confirm').addEventListener('click',()=>finishSetupAuction(b.leader,b.bid));return;}
+    if(possibleNormal){
+      const input=$('auction-stake-input');
+      $('stake-minus').addEventListener('click',()=>{input.value=Math.max(normalMinimum,Number(input.value)-100)});
+      $('stake-plus').addEventListener('click',()=>{input.value=Math.min(wallet,Number(input.value)+100)});
+      $('stake-place').addEventListener('click',()=>auctionOffer(input.value,false));
+    }
+    $('stake-all').addEventListener('click',()=>auctionOffer(wallet,true));
+    $('stake-pass').addEventListener('click',auctionPass);
   }
   function tick(){
     const now=performance.now();const dt=Math.min(.5,(now-tickAt)/1000);tickAt=now;
@@ -515,31 +601,13 @@
       state.roundRemaining[state.round]=Math.max(0,old-dt);changes=true;
       if(old>0 && state.roundRemaining[state.round]<=0){state.roundRunning=false;sound('timeout');toast('Время раунда истекло. Можно продлить время в настройках.');}
     }
-    if(state.question && state.question.running && state.question.phase==='live'){
-      const q=state.question;const old=q.remaining;q.remaining=Math.max(0,old-dt);changes=true;
-      if(old>0 && q.remaining<=0){q.running=false;q.timeout=true;sound('timeout');toast('Время на ответ истекло')}
-      else if(Math.ceil(old)>Math.ceil(q.remaining) && q.remaining<=5 && q.buzzer===null)sound('tick');
-    }
     const f=state.final;
-    if(state.round===3 && f.phase==='question' && f.running){
-      const old=f.remaining;f.remaining=Math.max(0,old-dt);changes=true;
-      if(old>0 && f.remaining<=0){f.running=false;sound('timeout');toast('Финальный отсчёт завершён. Откройте ответ.');}
-      else if(Math.ceil(old)>Math.ceil(f.remaining) && f.remaining<=5)sound('tick');
-    }
     if(changes){saveAccumulator+=dt;if(saveAccumulator>=1){save();saveAccumulator=0}updateClockDisplays()}
   }
   function updateClockDisplays(){
     const t=$('round-timer');if(!t)return;
     t.textContent=state.round<3?fmt(state.roundRemaining[state.round]):'ФИНАЛ';
     t.classList.toggle('is-critical',state.round<3 && state.roundRemaining[state.round]<31);
-    const q=state.question;
-    if(q && q.phase==='live' && $('question-seconds')){
-      $('question-seconds').textContent=Math.ceil(Math.max(0,q.remaining));
-      const ring=$('question-timer-ring');if(ring){ring.style.setProperty('--angle',Math.max(0,Math.min(100,q.remaining/state.qDefault*100))+'%');ring.classList.toggle('critical',q.remaining<7)}
-      const s=$('question-timer-state');if(s)s.textContent=q.timeout?'ВРЕМЯ ИСТЕКЛО':q.buzzer!==null?'ИГРОК ОТВЕЧАЕТ':q.running?'ИДЁТ ОТСЧЁТ':q.started?'ОТСЧЁТ ОСТАНОВЛЕН':'ТАЙМЕР ГОТОВ';
-    }
-    const f=state.final;
-    if(state.round===3&& f.phase==='question' && $('final-seconds'))$('final-seconds').textContent=Math.ceil(Math.max(0,f.remaining));
   }
   setInterval(tick,100);
   function toggleRoundClock(){if($game.hidden||state.round===3||state.paused)return;
@@ -566,7 +634,6 @@
   $('btn-settings').addEventListener('click',()=>{
     openUtility(`<div class="special-title" style="font-size:46px">НАСТРОЙКИ</div><div class="settings-form">
        <div class="settings-row"><label for="cfg-round">Длительность раунда (мин.)</label><input id="cfg-round" type="number" min="1" max="60" step="1" value="${Math.round(state.roundDefault/60)}"></div>
-       <div class="settings-row"><label for="cfg-answer">Время на ответ (сек.)</label><input id="cfg-answer" type="number" min="5" max="180" step="5" value="${state.qDefault}"></div>
        <div class="settings-row"><label for="cfg-volume">Громкость звука</label><input id="cfg-volume" type="range" min="0" max="100" value="${Math.round(state.volume*100)}"></div>
        <div class="settings-notes">Таймер текущего раунда можно запустить или остановить нажатием на часы сверху. При изменении длительности оставшееся время пересчитывается с сохранением уже прошедших минут. После закрытия вкладки результаты сохраняются на этом устройстве.</div>
        <div class="special-actions"><button class="btn btn-primary" id="settings-save">СОХРАНИТЬ НАСТРОЙКИ</button><button class="btn btn-secondary" id="settings-add-time">+ 2 МИНУТЫ К РАУНДУ</button></div>
@@ -574,10 +641,9 @@
      </div>`, 'ПАРАМЕТРЫ ИГРЫ');
     $('settings-save').addEventListener('click',()=>{
       const newMinutes=Math.max(1,Math.min(60,cleanPoints($('cfg-round').value)));
-      const newQ=Math.max(5,Math.min(180,cleanPoints($('cfg-answer').value)));
       const delta=newMinutes*60-state.roundDefault;
       state.roundRemaining=state.roundRemaining.map(x=>Math.max(0,x+delta));state.roundDefault=newMinutes*60;
-      state.qDefault=newQ;state.volume=Number($('cfg-volume').value)/100;
+      state.volume=Number($('cfg-volume').value)/100;
       save();$modal.hidden=true;$modal.innerHTML='';render();toast('Настройки сохранены');
     });
     $('settings-add-time').addEventListener('click',()=>{
@@ -589,14 +655,18 @@
     });
   });
   $('btn-help').addEventListener('click',()=>{
-    openUtility(`<div class="special-title" style="font-size:50px">ПРАВИЛА</div><div class="help-list">
-      <p><strong>Обычный вопрос.</strong> Игрок выбирает рубрику и номинал. Ведущий читает вопрос, запускает таймер. Готовый ответить игрок нажимает кнопку или клавиши <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>. Ведущий фиксирует правильный или неверный ответ: стоимость добавляется либо снимается. После ошибки другой игрок может ответить.</p>
-      <p><strong>Кот в мешке.</strong> Выбравший вопрос обязан передать его одному из соперников. Отвечает только получивший «кота».</p>
-      <p><strong>Аукцион.</strong> Игроки проводят торги. Победитель отвечает один; на кону — его окончательная ставка. Кнопка «ва-банк» ставит весь положительный счёт.</p>
-      <p><strong>Финал.</strong> Поочерёдно исключите шесть из семи тем, сделайте ставки, откройте последний вопрос и оцените ответы игроков. Побеждает набравший больше всего очков.</p>
-      <p><strong>Пауза.</strong> Кнопка <kbd>P</kbd> останавливает все таймеры. <kbd>M</kbd> — звук, <kbd>F</kbd> — полноэкранный режим, <kbd>Space</kbd> — вопросный таймер. Таймер раунда можно включить/остановить нажатием на часы сверху.</p>
-      <p><strong>Сохранение.</strong> Счёт, ячейки, финальные ставки и оставшееся время автоматически сохраняются в этом браузере. После повторного открытия нажмите «Продолжить».</p>
-    </div>`,'ПРАВИЛА И УПРАВЛЕНИЕ');
+    const pages=[
+      {name:'ОБЫЧНАЯ ИГРА',body:'<p>Игрок выбирает рубрику и цену. Ведущий открывает вопрос. Кто готов ответить — нажимает свою кнопку или клавишу <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd>. За правильный ответ начисляется номинал, за ошибку он вычитается. Если первый ошибся, другие ещё могут ответить.</p><p>Чтобы показать правильный ответ, нажмите «Показать ответ». Для завершения выберите «Завершить вопрос».</p>'},
+      {name:'КОТ В МЕШКЕ',body:'<p>Тот, кто открыл «Кота», передаёт вопрос одному из двух соперников. Выбранный игрок отвечает один. За верный ответ получает номинал, за неверный — теряет столько же.</p>'},
+      {name:'АУКЦИОН',body:'<p><b>Первую ставку</b> (номинал ячейки) автоматически делает открывший аукцион — даже при нулевом или отрицательном счёте. Далее другие игроки по очереди предлагают большую ставку <b>только в пределах своих очков</b> или говорят «пас».</p><p>Обычная ставка кратна 100. <b>Ва-банк</b> — весь текущий счёт, и перебить его можно только бóльшим ва-банком. Если средств для повышения нет, программа выводит игрока из торгов. За вопрос отвечает только победитель.</p>'},
+      {name:'ФИНАЛ И УПРАВЛЕНИЕ',body:'<p>Игроки с положительным счётом проходят в финал. Исключите шесть из семи тем, затем задайте ставки от 1 очка до суммы на счёте. Откройте вопрос, покажите ответ и оцените каждого игрока.</p><p><kbd>P</kbd> — общая пауза, <kbd>M</kbd> — звук, <kbd>F</kbd> — полный экран. Время раунда можно запустить или остановить нажатием на часы. <b>Таймера вопроса нет.</b> Прогресс автоматически сохраняется в браузере ведущего.</p>'}
+    ];
+    function pageAt(i){
+      const v=pages[i];
+      openUtility(`<div class="help-pages"><div class="help-tabs">${pages.map((p,j)=>`<button class="help-tab ${i===j?'active':''}" data-help-page="${j}">${p.name}</button>`).join('')}</div><div class="help-page-body">${v.body}</div></div>`, 'КАК ИГРАТЬ');
+      for(const b of $modal.querySelectorAll('[data-help-page]'))b.addEventListener('click',()=>pageAt(Number(b.dataset.helpPage)));
+    }
+    pageAt(0);
   });
   document.addEventListener('keydown',e=>{
     const tag=e.target.tagName;const isEditing=['INPUT','TEXTAREA','SELECT'].includes(tag);
@@ -611,7 +681,6 @@
     if(e.code==='KeyP'){e.preventDefault();togglePause()}
     if(e.code==='KeyM'){e.preventDefault();setSound(!state.sound)}
     if(e.code==='KeyF'){$('btn-fullscreen').click()}
-    if(e.code==='Space' && state.question && state.question.phase==='live'){e.preventDefault();questionStartTimer()}
   });
   // Final: select a topic by excluding six others, then wager and answer.
   function renderFinal(){
@@ -645,7 +714,7 @@
       $('final-back-topics').addEventListener('click',()=>{f.phase='select';save();render()});
       $('final-show-question').addEventListener('click',()=>{
         for(const x of root.querySelectorAll('[data-wager]')){const i=Number(x.dataset.wager);f.bets[i]=Math.max(1,Math.min(state.scores[i],cleanPoints(x.value)))}
-        f.phase='question';f.remaining=60;f.started=false;f.running=false;save();render();sound('reveal');
+        f.phase='question';save();render();sound('reveal');
       });return;
     }
     if(f.phase==='question' || f.phase==='answer'){
@@ -653,11 +722,10 @@
       root.innerHTML=`<div class="final-q-card"><div class="final-q-topic">${esc(topic[0]).toUpperCase()}</div>
         <div class="final-q-text">${esc(topic[1])}</div>
         ${f.phase==='answer'?`<div class="final-answer">${esc(topic[2])}</div>`:''}
-        <div class="final-continue">${f.phase==='question'?`<button class="btn btn-ghost" id="final-clock">${f.running?'Ⅱ ПАУЗА':'▶ '+(f.started?'ПРОДОЛЖИТЬ':'НАЧАТЬ')+' 60-СЕКУНДНЫЙ ОТСЧЁТ'} · <span id="final-seconds">${Math.ceil(f.remaining)}</span></button><button class="btn btn-primary" id="final-reveal">ПОКАЗАТЬ ОТВЕТ</button>`:'<span class="special-pretitle">ОЦЕНИТЕ ОТВЕТ КАЖДОГО ИГРОКА</span>'}</div></div>
+        <div class="final-continue">${f.phase==='question'?`<button class="btn btn-primary" id="final-reveal">ПОКАЗАТЬ ОТВЕТ</button>`:'<span class="special-pretitle">ОЦЕНИТЕ ОТВЕТ КАЖДОГО ИГРОКА</span>'}</div></div>
         ${f.phase==='answer'?`<div class="final-judgment">${PLAYERS.map((name,i)=>`<div class="judge-card"><div class="judge-name">${esc(name)}</div><div class="judge-bet">СТАВКА: ${formatScore(f.bets[i])}</div><div class="judge-buttons"><button type="button" class="good ${f.verdicts[i]===true?'active':''}" data-verdict="${i},yes" ${f.bets[i]<=0?'disabled':''}>✓ ВЕРНО</button><button type="button" class="bad ${f.verdicts[i]===false?'active':''}" data-verdict="${i},no" ${f.bets[i]<=0?'disabled':''}>✕ НЕВЕРНО</button></div></div>`).join('')}</div><div class="final-continue"><button type="button" id="final-finish" class="btn btn-primary">ПОДВЕСТИ ИТОГИ →</button></div>`:''}`;
       if(f.phase==='question'){
-        $('final-clock').addEventListener('click',()=>{f.started=true;f.running=!f.running;tickAt=performance.now();save();render()});
-        $('final-reveal').addEventListener('click',()=>{f.phase='answer';f.running=false;save();render();sound('reveal')});
+        $('final-reveal').addEventListener('click',()=>{f.phase='answer';save();render();sound('reveal')});
       }else{
         for(const b of root.querySelectorAll('[data-verdict]'))b.addEventListener('click',()=>{const [i,v]=b.dataset.verdict.split(',');f.verdicts[Number(i)]=v==='yes';save();render();sound('select')});
         $('final-finish').addEventListener('click',()=>{
@@ -675,9 +743,44 @@
       $('result-again').addEventListener('click',()=>{if(!window.confirm('Начать новую игру и сбросить очки?'))return;state=makeFresh();save();render();sound('round')});
     }
   }
+
+  let fitQueued=false;
+  function fitViewportUI(){
+    if(fitQueued)return;
+    fitQueued=true;
+    requestAnimationFrame(()=>{
+      fitQueued=false;
+      document.documentElement.style.setProperty('--actual-vh', `${window.visualViewport?.height || window.innerHeight}px`);
+      if(!$game.hidden){
+        const main=$('final-main');
+        if(state.round===3&&main){
+          main.style.zoom='1';
+          const box=$('final-view');
+          const header=box.querySelector('.final-stage-header');
+          const space=Math.max(100,box.clientHeight - (header?.offsetHeight||0)-6);
+          const desired=main.scrollHeight;
+          if(desired>space){main.style.zoom=String(Math.max(.42,Math.min(1,space/desired*.97)));}
+        }
+      }
+      if(!$modal.hidden){
+        const shell=$modal.querySelector('.modal-shell');
+        if(shell){
+          shell.style.zoom='1';
+          const ah=Math.max(100,(window.visualViewport?.height||innerHeight)-12);
+          const aw=Math.max(140,(window.visualViewport?.width||innerWidth)-12);
+          const measuredHeight=Math.max(shell.scrollHeight,shell.getBoundingClientRect().height);
+          const measuredWidth=Math.max(shell.scrollWidth,shell.getBoundingClientRect().width);
+          const ratio=Math.min(1,ah/measuredHeight,aw/measuredWidth);
+          if(ratio<.995)shell.style.zoom=String(Math.max(.24,ratio*.98));
+        }
+      }
+    });
+  }
+  window.addEventListener('resize',fitViewportUI);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',fitViewportUI);
+
   // Screen orientation/saving resilience
   document.addEventListener('visibilitychange',()=>{if(document.hidden){
-    if(state.question)state.question.running=false;
     if(state.final)state.final.running=false;
     state.roundRunning=false;save();
   }else{tickAt=performance.now();render();}});
